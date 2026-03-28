@@ -17,11 +17,11 @@ export default defineConfig({
     },
   },
 
-  // ✅ ADD THIS BLOCK (fix for Render host issue)
+  // ✅ FIXED preview config
   preview: {
     host: true,
     port: process.env.PORT ? Number(process.env.PORT) : 4173,
-    allowedHosts: ['.onrender.com'], // allow all Render domains
+    allowedHosts: ['.onrender.com'],
   },
 
   build: {
@@ -45,14 +45,6 @@ export default defineConfig({
 
   optimizeDeps: {
     include: [
-      'react',
-      'react-dom',
-      'framer-motion',
-      'react-hook-form',
-      'lucide-react',
-    ],
-  },
-});    include: [
       'react',
       'react-dom',
       'framer-motion',
