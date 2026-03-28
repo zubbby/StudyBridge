@@ -15,17 +15,18 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
+
     "baseUrl": ".",
     "paths": {
-      "@/*":            ["./src/*"],
-      "@components/*":  ["./src/components/*"],
-      "@pages/*":       ["./src/pages/*"],
-      "@hooks/*":       ["./src/hooks/*"],
-      "@lib/*":         ["./src/lib/*"],
-      "@data/*":        ["./src/data/*"],
-      "@types/*":       ["./src/types/*"]
+      "@/*": ["./src/*"],
+      "@components/*": ["./src/components/*"],
+      "@pages/*": ["./src/pages/*"],
+      "@hooks/*": ["./src/hooks/*"],
+      "@lib/*": ["./src/lib/*"],
+      "@data/*": ["./src/data/*"],
+      "@types/*": ["./src/types/*"]
     }
   },
   "include": ["src"],
-  "references": [{ "path": "./tsconfig.node.json" }]
+  "exclude": ["node_modules", "dist", "**/*.d.ts"]
 }

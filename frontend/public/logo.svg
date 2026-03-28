@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" fill="currentColor">
+  <!-- Bridge Towers -->
+  <rect x="140" y="60" width="28" height="80" rx="2"/>
+  <rect x="232" y="60" width="28" height="80" rx="2"/>
+  
+  <!-- Bridge Deck/Span -->
+  <rect x="100" y="125" width="200" height="12" rx="2"/>
+  
+  <!-- Left Suspension Cables -->
+  <path d="M100 125 L140 60 L140 125" fill="none" stroke="currentColor" stroke-width="3"/>
+  <path d="M112 125 L140 75 L140 125" fill="none" stroke="currentColor" stroke-width="2"/>
+  <path d="M124 125 L140 90 L140 125" fill="none" stroke="currentColor" stroke-width="2"/>
+  
+  <!-- Right Suspension Cables -->
+  <path d="M300 125 L260 60 L260 125" fill="none" stroke="currentColor" stroke-width="3"/>
+  <path d="M288 125 L260 75 L260 125" fill="none" stroke="currentColor" stroke-width="2"/>
+  <path d="M276 125 L260 90 L260 125" fill="none" stroke="currentColor" stroke-width="2"/>
+  
+  <!-- Center Cable/Top Span -->
+  <path d="M154 60 Q196 95 246 60" fill="none" stroke="currentColor" stroke-width="3"/>
+  
+  <!-- Small Center Tower/Peak -->
+  <rect x="193" y="85" width="14" height="40" rx="1"/>
+  <polygon points="193,85 200,75 207,85" fill="currentColor"/>
+  
+  <!-- House/Graduation Cap on Right Tower -->
+  <rect x="240" y="45" width="24" height="18" rx="1"/>
+  <polygon points="238,45 252,35 266,45" fill="currentColor"/>
+  <rect x="247" y="50" width="10" height="8" rx="1"/>
+  
+  <!-- Text: STUDYBRIDGE -->
+  <text x="200" y="170" font-family="system-ui, -apple-system, sans-serif" font-size="36" font-weight="700" text-anchor="middle" letter-spacing="2">STUDYBRIDGE</text>
+</svg>
