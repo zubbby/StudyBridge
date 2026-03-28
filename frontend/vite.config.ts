@@ -4,6 +4,7 @@ import path from 'path';
 
 export default defineConfig({
   plugins: [react()],
+
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
@@ -15,16 +16,24 @@ export default defineConfig({
       '@types': path.resolve(__dirname, './src/types'),
     },
   },
+
+  // ✅ ADD THIS BLOCK (fix for Render host issue)
+  preview: {
+    host: true,
+    port: process.env.PORT ? Number(process.env.PORT) : 4173,
+    allowedHosts: ['.onrender.com'], // allow all Render domains
+  },
+
   build: {
     rollupOptions: {
       output: {
         manualChunks: {
-          vendor:  ['react', 'react-dom', 'react-router-dom'],
-          motion:  ['framer-motion'],
-          forms:   ['react-hook-form', '@hookform/resolvers', 'zod'],
-          query:   ['@tanstack/react-query'],
-          icons:   ['lucide-react'],
-          carousel:['embla-carousel-react'],
+          vendor: ['react', 'react-dom', 'react-router-dom'],
+          motion: ['framer-motion'],
+          forms: ['react-hook-form', '@hookform/resolvers', 'zod'],
+          query: ['@tanstack/react-query'],
+          icons: ['lucide-react'],
+          carousel: ['embla-carousel-react'],
         },
       },
     },
@@ -33,8 +42,17 @@ export default defineConfig({
     target: 'es2020',
     chunkSizeWarningLimit: 600,
   },
+
   optimizeDeps: {
     include: [
+      'react',
+      'react-dom',
+      'framer-motion',
+      'react-hook-form',
+      'lucide-react',
+    ],
+  },
+});    include: [
       'react',
       'react-dom',
       'framer-motion',
