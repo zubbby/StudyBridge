@@ -1,0 +1,92 @@
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+yarn.lock
+package-lock.json
+pnpm-lock.yaml
+
+# Build outputs
+dist
+dist-ssr
+build
+*.tsbuildinfo
+*.tscache
+
+# Environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE - VS Code
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/settings.json
+
+# IDE - JetBrains
+.idea
+*.iml
+*.ipr
+*.iws
+
+# IDE - Others
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.project
+.classpath
+.settings/
+
+# Testing
+coverage
+.nyc_output
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Cache
+.cache
+.eslintcache
+.stylelintcache
+.parcel-cache
+.temp
+.tmp
+
+# Misc
+*.local
+*.pid
+*.seed
+*.pid.lock
+
+# Vite
+*.local
+
+# React
+.eslintcache
+
+# Optional - if using Storybook
+storybook-static
+
+# Optional - if using PWA
+workbox-config.js

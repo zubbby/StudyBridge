@@ -1,0 +1,67 @@
+import type { Testimonial } from '@/types';
+
+// NOTE: These are sample testimonials for demo purposes.
+// TODO: Replace with verified student testimonials and permission releases before going live.
+
+export const TESTIMONIALS: Testimonial[] = [
+  {
+    id:          'test-001',
+    name:        'Chidera Okonkwo',
+    origin:      'Enugu, Nigeria',
+    destination: 'Tokyo, Japan',
+    program:     'Japanese Language Course',
+    school:      'Partner Language School, Tokyo',
+    quote:       "I was terrified about the COE process - I had heard so many horror stories. Study Bridge held my hand through every single step. I received my COE in 6 weeks and my visa the following week. I am now living in Tokyo and it still feels surreal.",
+    rating:      5,
+    year:        '2025',
+    outcome:     'Now enrolled in Tokyo language school',
+  },
+  {
+    id:          'test-002',
+    name:        'Adaeze Nwosu',
+    origin:      'Lagos, Nigeria',
+    destination: 'Osaka, Japan',
+    program:     'Japanese Language Course',
+    school:      'Partner Language School, Osaka',
+    quote:       "The N5 preparation was the best investment I made. I went into my school interview confident and it showed. The interviewers even complimented my pronunciation. Study Bridge is the real deal - professional, responsive, and genuinely invested in your success.",
+    rating:      5,
+    year:        '2025',
+    outcome:     'Secured full school admission and accommodation',
+  },
+  {
+    id:          'test-003',
+    name:        'Emeka Eze',
+    origin:      'Nnewi, Anambra',
+    destination: 'Saitama, Japan',
+    program:     'Japanese Language Course',
+    school:      'Partner Language School, Saitama',
+    quote:       "What sets Study Bridge apart is that they only work with Japan. That specialization is a huge advantage. They knew exactly what documents Japanese Immigration required and there were zero surprises. My entire process took about 5 months from first call to boarding my flight.",
+    rating:      5,
+    year:        '2024',
+    outcome:     'Departed April 2025, now settled in Saitama',
+  },
+  {
+    id:          'test-004',
+    name:        'Blessing Okorie',
+    origin:      'Port Harcourt, Nigeria',
+    destination: 'Fukuoka, Japan',
+    program:     'Japanese Language Course',
+    school:      'Partner Language School, Fukuoka',
+    quote:       "I almost gave up when my first application hit a document issue. The Study Bridge team worked overtime to resolve it. That is the kind of support you just cannot get from a general consultancy. They fought for me. I am now living in Fukuoka and absolutely thriving.",
+    rating:      5,
+    year:        '2025',
+    outcome:     'Studying Japanese, planning university pathway',
+  },
+  {
+    id:          'test-005',
+    name:        'Obinna Ikechukwu',
+    origin:      'Onitsha, Anambra',
+    destination: 'Kyoto, Japan',
+    program:     'Japanese Language Course',
+    school:      'Partner Language School, Kyoto',
+    quote:       "My parents were skeptical about Japan but Study Bridge put together a detailed breakdown of costs, timelines, and what to expect. That transparency won my parents over completely. They even joined a call with the advisor. Exceptional service.",
+    rating:      5,
+    year:        '2025',
+    outcome:     'Parents fully supportive, now studying in Kyoto',
+  },
+];

@@ -1,0 +1,205 @@
+
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ----------------------------------------------------------
+   FONT FACE - font-display: swap for performance
+   The Google Fonts <link> in index.html handles loading.
+   This block adds an explicit swap declaration as a fallback
+   safety net for browsers that cache the font independently.
+   ---------------------------------------------------------- */
+@font-face {
+  font-family: 'Poppins';
+  font-display: swap;
+  /* src is handled by Google Fonts CDN link in index.html */
+}
+
+/* ----------------------------------------------------------
+   CSS CUSTOM PROPERTIES - Runtime design tokens
+   ---------------------------------------------------------- */
+:root {
+  /* Brand colors */
+  --color-navy:     #1E2A5E;
+  --color-red:      #BC002D;
+  --color-gold:     #D4A017;
+  --color-cream:    #FAFAF8;
+  --color-white:    #FFFFFF;
+
+  /* Typography */
+  --font-primary:   'Poppins', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Transitions */
+  --transition-base:   200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-spring: 400ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  /* Layout */
+  --container-max: 1200px;
+  --nav-height:    72px;
+}
+
+/* ----------------------------------------------------------
+   BASE RESET & DEFAULTS
+   ---------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-primary);
+  font-size: 1rem;
+  line-height: 1.625;
+  color: #111827;
+  background-color: var(--color-white);
+  overflow-x: hidden;
+}
+
+/* ----------------------------------------------------------
+   REDUCED MOTION SUPPORT
+   Respects user preferences. Framer Motion also reads this.
+   ---------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ----------------------------------------------------------
+   FOCUS VISIBLE - Accessible keyboard navigation
+   ---------------------------------------------------------- */
+:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ----------------------------------------------------------
+   SELECTION
+   ---------------------------------------------------------- */
+::selection {
+  background-color: rgba(188, 0, 45, 0.15);
+  color: var(--color-navy);
+}
+
+/* ----------------------------------------------------------
+   SCROLLBAR STYLING (webkit)
+   ---------------------------------------------------------- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F4F4F0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E2A5E;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #BC002D;
+}
+
+/* ----------------------------------------------------------
+   UTILITY LAYER - Reusable component classes
+   ---------------------------------------------------------- */
+@layer utilities {
+  /* Container */
+  .container-site {
+    @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Text balance for headings */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Japan flag dot pattern overlay */
+  .japan-dot-pattern {
+    background-image: radial-gradient(circle, rgba(188, 0, 45, 0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  /* Gradient text */
+  .gradient-text-navy {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #1E2A5E 0%, #BC002D 100%);
+  }
+
+  /* Glass morphism card */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  /* Shimmer loading state */
+  .shimmer {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  /* Section padding - consistent vertical rhythm */
+  .section-py {
+    @apply py-16 md:py-24 lg:py-32;
+  }
+
+  .section-py-sm {
+    @apply py-10 md:py-16 lg:py-20;
+  }
+}
+
+/* ----------------------------------------------------------
+   COMPONENT LAYER
+   ---------------------------------------------------------- */
+@layer components {
+  /* Pill badge */
+  .badge-japan {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-label-md font-semibold uppercase tracking-widest;
+  }
+
+  /* Navigation link */
+  .nav-link {
+    @apply relative text-body-sm font-medium text-gray-700 transition-colors duration-200 hover:text-brand-red-500
+      after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-brand-red-500
+      after:transition-all after:duration-300 hover:after:w-full;
+  }
+
+  /* Form input base */
+  .input-base {
+    @apply w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-body-md font-medium
+      placeholder:text-gray-400 transition-all duration-200
+      focus:border-brand-red-500 focus:outline-none focus:ring-2 focus:ring-brand-red-500/20
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  /* Card base */
+  .card-base {
+    @apply rounded-2xl bg-white p-6 shadow-card transition-shadow duration-300 hover:shadow-card-hover;
+  }
+}
