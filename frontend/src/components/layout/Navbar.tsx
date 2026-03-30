@@ -235,7 +235,7 @@ export const Navbar: React.FC = () => {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
-            className="overflow-hidden bg-white shadow-nav xl:hidden"
+            className="overflow-y-auto max-h-[calc(100vh-80px)] bg-white shadow-nav xl:hidden"
             aria-label="Mobile navigation"
           >
             <div className="mx-auto max-w-7xl divide-y divide-gray-100 px-4 py-4 sm:px-6 lg:px-8">

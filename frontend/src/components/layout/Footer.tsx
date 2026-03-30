@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Mail, Phone, Instagram, Facebook } from 'lucide-react';
 import { SITE_CONFIG, WHATSAPP_URL } from '@/lib/constants';
+import { useSiteConfigContext } from '@/contexts/SiteConfigContext';
 
 const FOOTER_LINKS = {
   Services: [
@@ -44,6 +45,35 @@ const TikTokIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
 
 export const Footer: React.FC = () => {
   const year = new Date().getFullYear();
+  const { config } = useSiteConfigContext();
+
+  // Use dynamic config if available, fallback to static constants
+  const siteInfo = config?.site || {
+    name: SITE_CONFIG.name,
+    tagline: SITE_CONFIG.tagline,
+    description: SITE_CONFIG.description,
+  };
+
+  const contactInfo = config?.contact || {
+    email: SITE_CONFIG.email.primary,
+    phone: {
+      display: SITE_CONFIG.phone.display,
+      primary: SITE_CONFIG.phone.primary,
+      secondary: SITE_CONFIG.phone.secondary,
+    },
+    whatsapp: {
+      number: SITE_CONFIG.whatsapp.number,
+      message: SITE_CONFIG.whatsapp.message,
+    },
+    addresses: {
+      nigeria: SITE_CONFIG.address.nigeria,
+      japan: SITE_CONFIG.address.japan,
+    },
+  };
+
+  const whatsappUrl = config?.contact?.whatsapp
+    ? `https://wa.me/${config.contact.whatsapp.number}?text=${encodeURIComponent(config.contact.whatsapp.message)}`
+    : WHATSAPP_URL;
 
   return (
     <footer
@@ -61,43 +91,42 @@ export const Footer: React.FC = () => {
               </div>
               <div className="flex flex-col leading-tight">
                 <span className="text-sm font-bold tracking-tight text-white">
-                  Study Bridge
+                  {siteInfo.name}
                 </span>
                 <span className="text-xs font-medium uppercase tracking-widest text-brand-red-400">
-                  Consulting
+                  {siteInfo.tagline}
                 </span>
               </div>
             </div>
 
             <p className="mb-6 max-w-sm text-body-sm leading-relaxed text-white/65">
-              Nigeria&apos;s only Japan-exclusive study abroad consultancy. We guide
-              students from first consultation through to arrival in Japan.
+              {siteInfo.description || "Nigeria's only Japan-exclusive study abroad consultancy. We guide students from first consultation through to arrival in Japan."}
             </p>
 
             {/* Contact info */}
             <address className="not-italic space-y-3 text-body-sm text-white/65">
               <a
-                href={`mailto:${SITE_CONFIG.email.primary}`}
+                href={`mailto:${contactInfo.email}`}
                 className="flex items-center gap-2 transition-colors hover:text-white"
-                aria-label={`Email us at ${SITE_CONFIG.email.primary}`}
+                aria-label={`Email us at ${contactInfo.email}`}
               >
                 <Mail
                   className="h-4 w-4 flex-shrink-0 text-brand-red-400"
                   aria-hidden="true"
                 />
-                {SITE_CONFIG.email.primary}
+                {contactInfo.email}
               </a>
 
               <a
-                href={`tel:${SITE_CONFIG.phone.primary}`}
+                href={`tel:${contactInfo.phone.primary}`}
                 className="flex items-center gap-2 transition-colors hover:text-white"
-                aria-label={`Call us at ${SITE_CONFIG.phone.display}`}
+                aria-label={`Call us at ${contactInfo.phone.display}`}
               >
                 <Phone
                   className="h-4 w-4 flex-shrink-0 text-brand-red-400"
                   aria-hidden="true"
                 />
-                {SITE_CONFIG.phone.display}
+                {contactInfo.phone.display}
               </a>
 
               <div className="flex items-start gap-2">
@@ -106,10 +135,10 @@ export const Footer: React.FC = () => {
                   aria-hidden="true"
                 />
                 <span>
-                  {SITE_CONFIG.address.nigeria}
+                  {contactInfo.addresses.nigeria}
                   <br />
                   <span className="text-white/40">
-                    Also: {SITE_CONFIG.address.japan}
+                    Also: {contactInfo.addresses.japan}
                   </span>
                 </span>
               </div>
@@ -148,7 +177,7 @@ export const Footer: React.FC = () => {
               </a>
 
               <a
-                href={WHATSAPP_URL}
+                href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-white/60 transition-all hover:border-[#25D366] hover:bg-[#25D366] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500/30"

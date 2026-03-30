@@ -4,6 +4,8 @@ import { HelmetProvider } from 'react-helmet-async';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from 'react-hot-toast';
 import { Layout } from '@/components/layout/Layout';
+import { ScrollToTop } from '@/components/common/ScrollToTop';
+import { SiteConfigProvider } from '@/contexts/SiteConfigContext';
 
 // Code splitting - lazy load all pages
 const Home         = lazy(() => import('@/pages/Home'));
@@ -54,36 +56,39 @@ const PageLoader: React.FC = () => (
 const App: React.FC = () => (
   <HelmetProvider>
     <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
-        <SkipToContent />
-        <Layout>
-          <Suspense fallback={<PageLoader />}>
-            <Routes>
-              <Route path="/"              element={<Home />} />
-              <Route path="/about"         element={<About />} />
-              <Route path="/services"      element={<Services />} />
-              <Route path="/study-in-japan" element={<StudyInJapan />} />
-              <Route path="/universities"  element={<Universities />} />
-              <Route path="/scholarships"  element={<Scholarships />} />
-              <Route path="/process"       element={<Process />} />
-              <Route path="/testimonials"  element={<Testimonials />} />
-              <Route path="/blog"          element={<Blog />} />
-              <Route path="/contact"       element={<Contact />} />
-            </Routes>
-          </Suspense>
-        </Layout>
-        <Toaster
-          position="top-right"
-          toastOptions={{
-            duration: 4000,
-            style: {
-              fontFamily: 'Poppins, sans-serif',
-              fontSize: '14px',
-              borderRadius: '12px',
-            },
-          }}
-        />
-      </BrowserRouter>
+      <SiteConfigProvider>
+        <BrowserRouter>
+          <ScrollToTop />
+          <SkipToContent />
+          <Layout>
+            <Suspense fallback={<PageLoader />}>
+              <Routes>
+                <Route path="/"              element={<Home />} />
+                <Route path="/about"         element={<About />} />
+                <Route path="/services"      element={<Services />} />
+                <Route path="/study-in-japan" element={<StudyInJapan />} />
+                <Route path="/universities"  element={<Universities />} />
+                <Route path="/scholarships"  element={<Scholarships />} />
+                <Route path="/process"       element={<Process />} />
+                <Route path="/testimonials"  element={<Testimonials />} />
+                <Route path="/blog"          element={<Blog />} />
+                <Route path="/contact"       element={<Contact />} />
+              </Routes>
+            </Suspense>
+          </Layout>
+          <Toaster
+            position="top-right"
+            toastOptions={{
+              duration: 4000,
+              style: {
+                fontFamily: 'Poppins, sans-serif',
+                fontSize: '14px',
+                borderRadius: '12px',
+              },
+            }}
+          />
+        </BrowserRouter>
+      </SiteConfigProvider>
     </QueryClientProvider>
   </HelmetProvider>
 );
