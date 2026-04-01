@@ -33,69 +33,28 @@ const container = {
 const HERO_BG_IMAGE =
   'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1920&q=80';
 
-type FilterType = 'all' | 'partner' | 'tokyo' | 'osaka' | 'saitama' | 'kyoto' | 'fukuoka';
+type FilterType = 'all' | 'partner';
 
 const Universities: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState<FilterType>('all');
 
   const filters = [
     { id: 'all' as FilterType, label: 'All Institutions' },
-    { id: 'partner' as FilterType, label: 'Partner Schools' },
-    { id: 'tokyo' as FilterType, label: 'Tokyo' },
-    { id: 'osaka' as FilterType, label: 'Osaka' },
-    { id: 'saitama' as FilterType, label: 'Saitama' },
-    { id: 'kyoto' as FilterType, label: 'Kyoto' },
-    { id: 'fukuoka' as FilterType, label: 'Fukuoka' },
+    { id: 'partner' as FilterType, label: 'Partner School' },
   ];
 
   const universities = [
     {
-      name: 'Partner Language School',
-      location: 'Saitama Prefecture, Japan',
-      type: 'Language School',
-      isPartner: true,
-      tags: ['partner', 'saitama'],
-      tags_display: ['April Intake', 'October Intake', 'COE Support', 'Dorm Available'],
-      description:
-        'Our primary partner school. An accredited Japanese language school with a strong record of international student support.',
-      tuition: 'Contact for details',
-      enrollment: 'Contact for details',
-    },
-    {
       name: 'ISI Language School',
       location: 'Tokyo (Multiple Campuses)',
       type: 'Language School',
-      isPartner: false,
-      tags: ['tokyo'],
+      isPartner: true,
+      tags: ['partner'],
       tags_display: ['April Intake', 'October Intake', 'JLPT Prep', 'University Pathway'],
       description:
         'ISI Japanese Language School is one of Japans most established and reputable language institutions, with campuses across Tokyo. Known for structured curriculum and strong visa approval record.',
-      tuition: '¥780,000 - ¥960,000',
-      enrollment: '¥55,000',
-    },
-    {
-      name: 'Osaka Language School',
-      location: 'Osaka, Kansai',
-      type: 'Language School',
-      isPartner: false,
-      tags: ['osaka'],
-      tags_display: ['April Intake', 'October Intake', 'Affordable'],
-      description:
-        'A well-regarded Osaka language school with strong ties to local university pathway programs. Popular with students seeking a more affordable alternative to Tokyo.',
-      tuition: '¥700,000 - ¥850,000',
-      enrollment: '¥50,000',
-    },
-    {
-      name: 'Fukuoka Language Academy',
-      location: 'Fukuoka, Kyushu',
-      type: 'Language School',
-      isPartner: false,
-      tags: ['fukuoka'],
-      tags_display: ['October Intake', 'Most Affordable', 'Growing'],
-      description:
-        'Located in Japans most affordable major city. Excellent choice for students seeking quality education with lower overall living costs and a growing international community.',
-      tuition: '¥680,000 - ¥800,000',
-      enrollment: '¥45,000',
+      tuition: 'Contact for details',
+      enrollment: 'Contact for details',
     },
   ];
 
@@ -265,31 +224,16 @@ const Universities: React.FC = () => {
                   Get Personalized Matching
                 </h3>
                 <p className="mb-4 text-body-xs text-gray-600">
-                  Not sure which school fits your profile, budget, and goals? Let us match you.
+                  Not sure which school fits your profile and goals? Let us match you.
                 </p>
 
                 <div className="mb-3">
-                  <label className="mb-1 block text-body-xs font-semibold text-gray-700">
-                    Your budget range:
-                  </label>
-                  <select className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-body-xs">
-                    <option>Under ¥800,000/year</option>
-                    <option>¥800,000 - ¥1,000,000</option>
-                    <option>Over ¥1,000,000</option>
-                  </select>
-                </div>
-
-                <div className="mb-4">
                   <label className="mb-1 block text-body-xs font-semibold text-gray-700">
                     Preferred city:
                   </label>
                   <select className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-body-xs">
                     <option>No preference</option>
                     <option>Tokyo</option>
-                    <option>Osaka</option>
-                    <option>Kyoto</option>
-                    <option>Fukuoka</option>
-                    <option>Saitama</option>
                   </select>
                 </div>
 

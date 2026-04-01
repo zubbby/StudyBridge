@@ -5,8 +5,8 @@
 export const SITE_CONFIG = {
   name:          'Study Bridge Consulting',
   legalName:     'STUDYBRIDGE CONSULTING LTD.',
-  tagline:       'Your Gateway to Japan',
-  description:   "Nigeria's premier Japan-exclusive study abroad consultancy.",
+  tagline:       'Your Gateway to International Education',
+  description:   'Premier study abroad consultancy providing comprehensive support for international education.',
   url:           'https://www.studybridgeconsulting.com',
   // TODO: Replace with production domain when live
   email: {
@@ -21,15 +21,11 @@ export const SITE_CONFIG = {
   },
   whatsapp: {
     number:  '2348137639651',
-    message: 'Hello Study Bridge! I am interested in studying in Japan. Can you guide me?',
+    message: 'Hello Study Bridge! I am interested in studying abroad. Can you guide me?',
   },
   address: {
-    nigeria: 'No. 5 Nwafor Uruagu, Nnewi, Anambra State, Nigeria',
     japan:   '1-3-202 Sakae, Satte City, Saitama Prefecture, Japan',
-  },
-  registration: {
-    authority: 'Corporate Affairs Commission (CAC), Nigeria',
-    number:    'CAC No. 8836399',
+    nigeria: 'No. 5 Nwafor Uruagu, Nnewi, Anambra State, Nigeria',
   },
   social: {
     instagram: 'https://www.instagram.com/studybridgeconsulting.2026?igsh=MWYxdHc5NzdqOXhzeA==',
@@ -71,7 +67,20 @@ export const WHATSAPP_URL = `https://wa.me/${SITE_CONFIG.whatsapp.number}?text=$
 
 export const CALENDLY_URL = 'https://calendly.com/studybridge'; // TODO: Replace with real Calendly link
 
-export const NAVIGATION_ITEMS = [
+// Types for navigation items
+interface NavigationChild {
+  label: string;
+  href: string;
+}
+
+interface NavigationItem {
+  label: string;
+  href: string;
+  badge?: string;
+  children?: NavigationChild[];
+}
+
+export const NAVIGATION_ITEMS: NavigationItem[] = [
   { label: 'Home',                href: '/' },
   {
     label: 'About',
@@ -97,14 +106,12 @@ export const NAVIGATION_ITEMS = [
   {
     label: 'Study in Japan',
     href:  '/study-in-japan',
-    badge: 'Guide',
     children: [
       { label: 'Why Study in Japan',    href: '/study-in-japan#why' },
       { label: 'Language Schools',      href: '/study-in-japan#schools' },
       { label: 'Student Visa Guide',    href: '/study-in-japan#visa' },
       { label: 'Scholarships',          href: '/scholarships' },
       { label: 'City Guides',           href: '/study-in-japan#cities' },
-      { label: 'Costs & Budget',        href: '/study-in-japan#costs' },
     ],
   },
   { label: 'Universities',       href: '/universities' },

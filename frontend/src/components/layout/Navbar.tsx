@@ -6,6 +6,7 @@ import { useScrollPosition } from '@/hooks/useScrollPosition';
 import { NAVIGATION_ITEMS, SITE_CONFIG, WHATSAPP_URL } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/Button';
+import { Logo } from '@/components/common/Logo';
 
 // ------------------------------------
 // Desktop Dropdown Menu
@@ -83,7 +84,7 @@ export const Navbar: React.FC = () => {
                 )}
                 aria-hidden="true"
               >
-                SB
+                <Logo width={24} height={24} className="text-white" />
               </div>
 
               <div className="flex flex-col leading-tight">
@@ -127,34 +128,40 @@ export const Navbar: React.FC = () => {
                   onMouseLeave={() => setActiveDropdown(null)}
                 >
                   {hasChildren ? (
-                    <button
-                      type="button"
-                      role="menuitem"
-                      aria-haspopup="true"
-                      aria-expanded={isDropdownOpen}
-                      className={cn(
-                        'flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red-500/30',
-                        isScrolled
-                          ? isActive
-                            ? 'text-brand-red-500'
-                            : 'text-gray-700 hover:text-brand-navy-500'
-                          : 'text-white/90 hover:text-white'
-                      )}
-                    >
-                      {item.label}
-                      {'badge' in item && item.badge && (
-                        <span className="rounded-full bg-brand-red-500 px-1.5 py-0.5 text-[10px] font-bold text-white">
-                          {item.badge}
-                        </span>
-                      )}
-                      <ChevronDown
+                    <>
+                      <Link
+                        to={item.href}
+                        role="menuitem"
                         className={cn(
-                          'h-3.5 w-3.5 transition-transform duration-200',
-                          isDropdownOpen && 'rotate-180'
+                          'flex items-center rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red-500/30',
+                          isScrolled
+                            ? isActive
+                              ? 'text-brand-red-500'
+                              : 'text-gray-700 hover:text-brand-navy-500'
+                            : 'text-white/90 hover:text-white'
                         )}
-                        aria-hidden="true"
-                      />
-                    </button>
+                      >
+                        {item.label}
+                      </Link>
+                      <button
+                        type="button"
+                        className={cn(
+                          'flex items-center rounded-lg px-1 py-2 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red-500/30',
+                          isScrolled ? 'text-gray-700 hover:text-brand-navy-500' : 'text-white/90 hover:text-white'
+                        )}
+                        aria-haspopup="true"
+                        aria-expanded={isDropdownOpen}
+                        onClick={() => setActiveDropdown(isDropdownOpen ? null : item.label)}
+                      >
+                        <ChevronDown
+                          className={cn(
+                            'h-3.5 w-3.5 transition-transform duration-200',
+                            isDropdownOpen && 'rotate-180'
+                          )}
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </>
                   ) : (
                     <Link
                       to={item.href}

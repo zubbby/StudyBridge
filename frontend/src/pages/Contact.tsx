@@ -130,8 +130,8 @@ const Contact: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="Contact Us - Book Your Free Japan Study Consultation"
-        description="Book a free 30-minute consultation with Study Bridge Consulting. We help Nigerian students study in Japan - from language school applications to visa and accommodation."
+        title="Contact Us - Book Your Free Consultation"
+        description="Book a free 30-minute consultation with Study Bridge Consulting. We help students with study abroad applications, visa guidance, and accommodation support."
         canonical={`${SITE_CONFIG.url}/contact`}
       />
 
@@ -151,7 +151,7 @@ const Contact: React.FC = () => {
             Book Your Free Consultation
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-body-lg text-white/70">
-            Tell us about your situation and we will map out the right Japan study pathway for you.
+            Tell us about your situation and we will map out the right study pathway for you.
             No commitment, no pressure.
           </p>
         </div>
@@ -170,7 +170,7 @@ const Contact: React.FC = () => {
             >
               <div className="rounded-3xl bg-white p-8 shadow-card md:p-10">
                 <h2 className="mb-2 text-display-sm font-bold text-brand-navy-500">
-                  Start Your Japan Journey
+                  Start Your Study Journey
                 </h2>
                 <p className="mb-8 text-body-md text-gray-600">
                   Fill in the form below and our advisor will reach out within 24 hours to schedule
@@ -190,8 +190,8 @@ const Contact: React.FC = () => {
                     <p className="text-body-md text-green-700">
                       Thank you for reaching out. We will contact you within 24 hours. While
                       you wait, feel free to explore our{' '}
-                      <a href="/study-in-japan" className="font-semibold underline">
-                        Japan study guide
+                      <a href="/study-abroad" className="font-semibold underline">
+                        study abroad guide
                       </a>
                       .
                     </p>
@@ -309,7 +309,7 @@ const Contact: React.FC = () => {
                           {...register('programInterest')}
                         >
                           <option value="">Select program type</option>
-                          <option value="Japanese Language School">Japanese Language School</option>
+                          <option value="Language School">Language School</option>
                           <option value="University (Undergraduate)">University - Undergraduate</option>
                           <option value="University (Postgraduate)">University - Postgraduate</option>
                           <option value="Vocational College">Vocational College</option>
@@ -332,9 +332,7 @@ const Contact: React.FC = () => {
                           {...register('intakeYear')}
                         >
                           <option value="">Select intake</option>
-                          <option value="October 2026">October 2026 (Next Intake)</option>
-                          <option value="April 2027">April 2027</option>
-                          <option value="October 2027">October 2027</option>
+                          <option value="Next Intake">Next Intake</option>
                           <option value="Not Sure">Not sure yet</option>
                         </select>
                       </Field>
@@ -350,7 +348,7 @@ const Contact: React.FC = () => {
                           <textarea
                             id="message"
                             rows={5}
-                            placeholder="Tell us about your background, goals, and any questions you have about studying in Japan..."
+                            placeholder="Tell us about your background, goals, and any questions you have about studying abroad..."
                             className={cn(inputClass(!!errors.message), 'resize-none')}
                             aria-describedby={errors.message ? 'message-error' : undefined}
                             aria-invalid={!!errors.message}
@@ -368,7 +366,7 @@ const Contact: React.FC = () => {
                             {...register('subscribeNewsletter')}
                           />
                           <span className="text-body-sm text-gray-600">
-                            Send me the free "Complete Guide to Studying in Japan" PDF and monthly
+                            Send me the free study abroad guide PDF and monthly
                             updates
                           </span>
                         </label>
@@ -494,8 +492,8 @@ const Contact: React.FC = () => {
                 <h3 className="mb-4 text-body-lg font-bold text-brand-navy-500">Our Offices</h3>
                 <div className="space-y-4">
                   {[
-                    { location: 'Nigeria Office', address: SITE_CONFIG.address.nigeria, flag: '🇳🇬' },
-                    { location: 'Japan Office',   address: SITE_CONFIG.address.japan,   flag: '🇯🇵' },
+                    { location: 'Japan Office',   address: SITE_CONFIG.address.japan,   flag: '��' },
+                    { location: 'Nigeria Office', address: SITE_CONFIG.address.nigeria, flag: '��' },
                   ].map(({ location, address, flag }) => (
                     <div key={location} className="flex items-start gap-3">
                       <span className="text-xl" aria-hidden="true">{flag}</span>

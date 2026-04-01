@@ -40,8 +40,8 @@ const Services: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="Our Services - Complete Japan Study Support"
-        description="Seven integrated services covering every stage of your Japanese study abroad journey. N5 language preparation, school applications, COE guidance, visa support, and accommodation."
+        title="Our Services - Complete Study Abroad Support"
+        description="Comprehensive services covering every stage of your study abroad journey. Language preparation, school applications, visa guidance, and accommodation support."
         canonical={`${SITE_CONFIG.url}/services`}
       />
 
@@ -79,11 +79,11 @@ const Services: React.FC = () => {
               What We Offer
             </span>
             <h1 className="text-balance text-display-lg font-bold leading-tight text-white">
-              Complete Japan Study
+              Complete Study Abroad
               <span className="text-brand-red-400"> Support</span>
             </h1>
             <p className="mt-6 text-body-xl text-white/80">
-              Seven integrated services that cover every stage of your Japanese study abroad
+              Integrated services that cover every stage of your study abroad
               journey. No gaps, no surprises.
             </p>
           </motion.div>
@@ -164,7 +164,7 @@ const Services: React.FC = () => {
                   Total: 150 Hours Certificate Issued
                 </div>
                 <Button as="a" href="/contact" variant="primary" fullWidth className="mt-4">
-                  Enroll Now
+                  Start Learning
                 </Button>
               </div>
             </div>

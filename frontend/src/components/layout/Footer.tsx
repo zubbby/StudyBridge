@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { MapPin, Mail, Phone, Instagram, Facebook } from 'lucide-react';
 import { SITE_CONFIG, WHATSAPP_URL } from '@/lib/constants';
 import { useSiteConfigContext } from '@/contexts/SiteConfigContext';
+import { Logo } from '@/components/common/Logo';
 
 const FOOTER_LINKS = {
   Services: [
@@ -19,7 +20,6 @@ const FOOTER_LINKS = {
     { label: 'Language Schools', href: '/study-in-japan#schools' },
     { label: 'Student Visa Guide', href: '/study-in-japan#visa' },
     { label: 'Scholarships', href: '/scholarships' },
-    { label: 'Costs and Budget', href: '/study-in-japan#costs' },
     { label: 'City Guides', href: '/study-in-japan#cities' },
   ],
   Company: [
@@ -86,8 +86,8 @@ export const Footer: React.FC = () => {
           {/* Brand column */}
           <div className="lg:col-span-2">
             <div className="mb-6 flex items-center gap-2">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand-red-500 to-brand-navy-300 text-sm font-bold text-white">
-                SB
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand-red-500 to-brand-navy-300">
+                <Logo width={24} height={24} className="text-white" />
               </div>
               <div className="flex flex-col leading-tight">
                 <span className="text-sm font-bold tracking-tight text-white">
@@ -100,7 +100,7 @@ export const Footer: React.FC = () => {
             </div>
 
             <p className="mb-6 max-w-sm text-body-sm leading-relaxed text-white/65">
-              {siteInfo.description || "Nigeria's only Japan-exclusive study abroad consultancy. We guide students from first consultation through to arrival in Japan."}
+              {siteInfo.description || "Premier study abroad consultancy. We guide students from first consultation through to arrival at their study destination."}
             </p>
 
             {/* Contact info */}
@@ -135,10 +135,10 @@ export const Footer: React.FC = () => {
                   aria-hidden="true"
                 />
                 <span>
-                  {contactInfo.addresses.nigeria}
+                  {contactInfo.addresses.japan}
                   <br />
                   <span className="text-white/40">
-                    Also: {contactInfo.addresses.japan}
+                    Also: {contactInfo.addresses.nigeria}
                   </span>
                 </span>
               </div>
@@ -225,12 +225,7 @@ export const Footer: React.FC = () => {
             &copy; {year} {SITE_CONFIG.legalName}. All rights reserved.
           </p>
           <p>
-            CAC Registration No. {SITE_CONFIG.registration.number} &middot; Nnewi, Anambra,
-            Nigeria
-          </p>
-          <p className="flex items-center gap-1">
-            <span aria-hidden="true">🇯🇵</span>
-            Japan Specialists Since 2020
+            Satte City, Saitama Prefecture, Japan &middot; Nnewi, Anambra, Nigeria
           </p>
         </div>
       </div>

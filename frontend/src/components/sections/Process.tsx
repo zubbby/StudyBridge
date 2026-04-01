@@ -2,10 +2,8 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import { PROCESS_STEPS } from '@/data/process';
 import { Button } from '@/components/ui/Button';
-import { cn } from '@/lib/utils';
 
 // Show only first 4 steps on homepage - link to full process page
 const PREVIEW_STEPS = PROCESS_STEPS.slice(0, 4);
@@ -41,11 +39,11 @@ export const ProcessPreview: React.FC = () => {
             id="process-heading"
             className="text-balance text-display-md font-bold text-white"
           >
-            How We Get You to Japan
+            How We Guide You Through Your Study Journey
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-body-lg text-white/70">
-            A clear, proven 8-step process designed to remove uncertainty and anxiety at every
-            stage of your Japan study abroad journey.
+            A clear, proven process designed to remove uncertainty and anxiety at every
+            stage of your study abroad journey.
           </p>
         </motion.div>
 
@@ -62,7 +60,7 @@ export const ProcessPreview: React.FC = () => {
               initial={{ opacity: 0, y: 32 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="relative rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm"
+              className="group relative rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm transition-all duration-300 hover:border-brand-red-400/50 hover:bg-white/10 hover:shadow-lg"
             >
               {/* Step number */}
               <div
@@ -110,7 +108,7 @@ export const ProcessPreview: React.FC = () => {
             size="lg"
             className="border border-white/20 text-white hover:bg-white/10 hover:text-white"
             rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
-            aria-label="View the complete Japan study application process"
+            aria-label="View the complete study application process"
           >
             View Full Process
           </Button>
