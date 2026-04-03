@@ -1,1 +1,0 @@
-# Scholarships app

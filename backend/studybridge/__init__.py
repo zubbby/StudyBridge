@@ -1,3 +1,0 @@
-"""
-Study Bridge Django Backend
-"""
