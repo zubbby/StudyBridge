@@ -5,25 +5,43 @@ import { Button } from '@/components/ui/Button';
 import { WHATSAPP_URL } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 import useEmblaCarousel from 'embla-carousel-react';
-import { useHeroSlides, useSiteConfig } from '@/hooks/useDynamicContent';
 
-// ------------------------------------
-// IMAGE SOURCES
-// Hero background: Unsplash - Tokyo skyline at dusk, premium editorial
-// Photo by Arto Marttinen: https://unsplash.com/photos/a-view-of-a-city-at-night-fHXP17AxOEk
-// License: Unsplash Free License - https://unsplash.com/license
-// Admin note: Replace with licensed photo from approved vendor or client photography
-// Recommended size: 1920x1080px WebP, max 200KB
-// ------------------------------------
+// Static Hero Slides
+const HERO_SLIDES = [
+  {
+    id: '1',
+    image: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1920&q=80',
+    headline: 'Your Journey to Study in Japan Starts Here',
+    subline: 'We provide comprehensive support for your Japanese education journey - from language preparation to visa approval.',
+    cta_text: 'Book Free Consultation',
+    cta_link: '/contact',
+  },
+  {
+    id: '2',
+    image: 'https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=1920&q=80',
+    headline: 'Master Japanese Language with Expert Guidance',
+    subline: 'Our 150-hour N5 preparation program prepares you for success in Japanese language schools and daily life.',
+    cta_text: 'Start Learning',
+    cta_link: '/services#language',
+  },
+  {
+    id: '3',
+    image: 'https://images.unsplash.com/photo-1480796927426-f609979314bd?auto=format&fit=crop&w=1920&q=80',
+    headline: 'From Application to Arrival in Japan',
+    subline: 'We handle every step of your study abroad journey - school applications, COE processing, visa support, and accommodation.',
+    cta_text: 'See Our Process',
+    cta_link: '/process',
+  },
+];
 
-// ------------------------------------
-// Hero Component
-// ------------------------------------
+// Static Site Config for intake info
+const INTAKE_INFO = {
+  next_intake: 'January 2026',
+  application_deadline: 'September 30, 2025',
+};
+
 export const Hero: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
-  const { data: slides } = useHeroSlides();
-  const { data: siteConfig } = useSiteConfig();
-  const intakeInfo = (siteConfig as Record<string, unknown> | undefined)?.intake_info as { next_intake?: string; application_deadline?: string } | undefined;
 
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: true,
@@ -72,7 +90,8 @@ export const Hero: React.FC = () => {
     },
   };
 
-  const currentSlide = slides?.[selectedIndex];
+  const currentSlide = HERO_SLIDES[selectedIndex];
+  const intakeInfo = INTAKE_INFO;
 
   return (
     <section
@@ -84,7 +103,7 @@ export const Hero: React.FC = () => {
       {/* Carousel Background */}
       <div className="absolute inset-0 z-0" ref={emblaRef}>
         <div className="flex h-full w-full">
-          {slides?.map((slide: { id: string; image: string }) => (
+          {HERO_SLIDES.map((slide) => (
             <div key={slide.id} className="relative h-full min-w-0 flex-[0_0_100%]">
               <img
                 src={slide.image}
@@ -135,10 +154,10 @@ export const Hero: React.FC = () => {
                   aria-hidden="true"
                 />
                 <span className="text-label-md font-semibold uppercase tracking-widest text-brand-red-300">
-                  Next Intake: {intakeInfo?.next_intake || 'Contact Us'}
+                  Next Intake: {intakeInfo.next_intake}
                 </span>
                 <span className="text-body-xs text-white/60">
-                  - {intakeInfo?.application_deadline ? `Applications due by ${intakeInfo.application_deadline}` : 'Applications Open Now'}
+                  - Applications due by {intakeInfo.application_deadline}
                 </span>
               </div>
             </motion.div>
@@ -149,7 +168,7 @@ export const Hero: React.FC = () => {
               transition={{ duration: 0.7 }}
               className="text-balance text-display-lg font-bold leading-tight text-white md:text-display-xl"
             >
-              {currentSlide?.headline || 'Your Journey to Study Abroad Starts Here'}
+              {currentSlide.headline}
             </motion.h1>
 
             {/* Sub-headline */}
@@ -158,7 +177,7 @@ export const Hero: React.FC = () => {
               transition={{ duration: 0.7 }}
               className="mt-6 max-w-2xl text-body-xl leading-relaxed text-white/80"
             >
-              {currentSlide?.subline || 'We provide comprehensive support for your international education journey.'}
+              {currentSlide.subline}
             </motion.p>
 
             {/* CTA Group */}
@@ -169,14 +188,14 @@ export const Hero: React.FC = () => {
             >
               <Button
                 as="a"
-                href={currentSlide?.cta_link || '/contact'}
+                href={currentSlide.cta_link}
                 variant="primary"
                 size="xl"
                 rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
-                aria-label={currentSlide?.cta_text || 'Book your free consultation'}
+                aria-label={currentSlide.cta_text}
                 className="!text-white bg-brand-red-500 hover:bg-brand-red-600"
               >
-                {currentSlide?.cta_text || 'Book Free Consultation'}
+                {currentSlide.cta_text}
               </Button>
 
               <Button
@@ -222,7 +241,7 @@ export const Hero: React.FC = () => {
 
           {/* Dots */}
           <div className="flex items-center gap-2">
-            {slides?.map((_slide: unknown, index: number) => (
+            {HERO_SLIDES.map((_slide, index) => (
               <button
                 key={index}
                 type="button"

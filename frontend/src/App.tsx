@@ -9,12 +9,12 @@ import { SiteConfigProvider } from '@/contexts/SiteConfigContext';
 
 // Code splitting - lazy load all pages
 const Home         = lazy(() => import('@/pages/Home'));
-const About        = lazy(() => import('@/pages/DynamicAbout'));
-const Services     = lazy(() => import('@/pages/DynamicServices'));
+const About        = lazy(() => import('@/pages/About'));
+const Services     = lazy(() => import('@/pages/Services'));
 const StudyInJapan = lazy(() => import('@/pages/StudyInJapan'));
 const Universities = lazy(() => import('@/pages/Universities'));
 const Scholarships = lazy(() => import('@/pages/Scholarships'));
-const Process      = lazy(() => import('@/pages/DynamicProcess'));
+const Process      = lazy(() => import('@/pages/Process'));
 const Testimonials = lazy(() => import('@/pages/Testimonials'));
 const Blog         = lazy(() => import('@/pages/Blog'));
 const BlogPost     = lazy(() => import('@/pages/BlogPost'));

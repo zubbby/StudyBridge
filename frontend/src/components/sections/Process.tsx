@@ -2,34 +2,61 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { ArrowRight } from 'lucide-react';
-import { useProcessSteps, SectionSkeleton } from '@/hooks/useDynamicContent';
 import { Button } from '@/components/ui/Button';
+
+// Static Process Steps Data
+const PROCESS_STEPS = [
+  {
+    step: 1,
+    title: 'Free Consultation',
+    description: 'Book a free 30-minute call. We assess your profile, answer questions, and map out your personalized Japan study pathway.',
+  },
+  {
+    step: 2,
+    title: 'N5 Language Program',
+    description: 'Begin your 150-hour Japanese language preparation. Online and in-person options available with certified instructors.',
+  },
+  {
+    step: 3,
+    title: 'Document Collection',
+    description: 'We guide you through gathering every required document with our precise checklist. No scrambling at the last minute.',
+  },
+  {
+    step: 4,
+    title: 'School Application',
+    description: 'We submit your complete application to partner Japanese language schools and manage all correspondence.',
+  },
+  {
+    step: 5,
+    title: 'COE Processing',
+    description: 'The school applies to Japanese Immigration for your Certificate of Eligibility. We monitor progress and resolve queries.',
+  },
+  {
+    step: 6,
+    title: 'Visa Application',
+    description: 'With your COE in hand, we guide your student visa application at the Japanese Embassy.',
+  },
+  {
+    step: 7,
+    title: 'Accommodation Setup',
+    description: 'We help you secure housing in Japan before departure - dorms, share houses, or private apartments.',
+  },
+  {
+    step: 8,
+    title: 'Arrival in Japan',
+    description: 'Land with confidence. We provide arrival guides, emergency contacts, and ongoing support in Japan.',
+  },
+];
 
 export const ProcessPreview: React.FC = () => {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
-  const { data: steps, isLoading, isError } = useProcessSteps();
 
   // Show only first 4 steps on homepage
-  const previewSteps = steps?.slice(0, 4) ?? [];
-
-  if (isLoading) {
-    return (
-      <section id="how-it-works" className="section-py bg-brand-navy-500 relative overflow-hidden" aria-labelledby="process-heading">
-        <div className="container-site relative z-10">
-          <SectionSkeleton />
-        </div>
-      </section>
-    );
-  }
-
-  if (isError || !steps?.length) {
-    return null;
-  }
+  const previewSteps = PROCESS_STEPS.slice(0, 4);
 
   return (
     <section
       id="how-it-works"
-      ref={ref}
       className="section-py bg-brand-navy-500 relative overflow-hidden"
       aria-labelledby="process-heading"
     >

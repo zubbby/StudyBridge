@@ -5,32 +5,110 @@ import {
   FileText, MessageSquare, BookOpen, Award, Shield, Stamp, Home, ArrowRight, CheckCircle2,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { useServices, SectionSkeleton } from '@/hooks/useDynamicContent';
 import { Button } from '@/components/ui/Button';
 import { cn } from '@/lib/utils';
 
-// Map icon string names from data to Lucide components
+// Static Services Data
+const SERVICES = [
+  {
+    id: '1',
+    title: 'N5 Language Preparation',
+    description: 'Complete 150-hour Japanese language program covering hiragana, katakana, basic kanji, grammar, and conversational skills. Certificate issued upon completion.',
+    icon: 'BookOpen',
+    isHighlighted: true,
+    href: '/services#language',
+    cta: 'Start Learning',
+    benefits: [
+      '150-hour structured curriculum',
+      'Online and in-person options',
+      'Official certificate issued',
+      'Recognized by Japanese schools',
+    ],
+  },
+  {
+    id: '2',
+    title: 'School Application',
+    description: 'We handle the complete application process to partner Japanese language schools. Every document, form, and follow-up managed on your behalf.',
+    icon: 'FileText',
+    isHighlighted: false,
+    href: '/services#applications',
+    cta: 'Apply Now',
+    benefits: [
+      'Document review & preparation',
+      'School selection guidance',
+      'Application form completion',
+      'Direct submission to schools',
+    ],
+  },
+  {
+    id: '3',
+    title: 'Interview Preparation',
+    description: 'One-on-one coaching sessions to prepare you for school and immigration interviews conducted in Japanese.',
+    icon: 'MessageSquare',
+    isHighlighted: false,
+    href: '/services#interview',
+    cta: 'Get Coaching',
+    benefits: [
+      'Mock interview simulations',
+      'Common question scripts',
+      'Cultural etiquette guidance',
+      'Confidence building',
+    ],
+  },
+  {
+    id: '4',
+    title: 'COE Application',
+    description: 'Certificate of Eligibility is the most critical document. We coordinate with schools and track your application with immigration.',
+    icon: 'Shield',
+    isHighlighted: false,
+    href: '/services#coe',
+    cta: 'COE Support',
+    benefits: [
+      'Document checklist verification',
+      'School-side coordination',
+      'Progress tracking',
+      'Query resolution',
+    ],
+  },
+  {
+    id: '5',
+    title: 'Visa Application',
+    description: 'Guidance through the student visa application at the Japanese Embassy in Abuja or Consulate in Lagos.',
+    icon: 'Stamp',
+    isHighlighted: false,
+    href: '/services#visa',
+    cta: 'Visa Help',
+    benefits: [
+      'Embassy appointment prep',
+      'Document final review',
+      'Form completion support',
+      'Follow-up assistance',
+    ],
+  },
+  {
+    id: '6',
+    title: 'Accommodation',
+    description: 'Secure housing before you arrive in Japan. We help with school dorms, share houses, and private apartments.',
+    icon: 'Home',
+    isHighlighted: false,
+    href: '/services#accommodation',
+    cta: 'Find Housing',
+    benefits: [
+      'Dormitory applications',
+      'Share house options',
+      'Area advisory',
+      'Pre-arrival setup',
+    ],
+  },
+];
+
+// Map icon string names to Lucide components
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   FileText, MessageSquare, BookOpen, Award, Shield, Stamp, Home,
 };
 
 export const ServicesSection: React.FC = () => {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.05 });
-  const { data: services, isLoading, isError } = useServices();
-
-  if (isLoading) {
-    return (
-      <section id="services" className="section-py bg-white" aria-labelledby="services-heading">
-        <div className="container-site">
-          <SectionSkeleton />
-        </div>
-      </section>
-    );
-  }
-
-  if (isError || !services?.length) {
-    return null;
-  }
 
   return (
     <section
@@ -68,7 +146,7 @@ export const ServicesSection: React.FC = () => {
           role="list"
           aria-label="Study Bridge services"
         >
-          {services?.map((service, index) => {
+          {SERVICES.map((service, index) => {
             const Icon = ICON_MAP[service.icon] ?? FileText;
 
             return (

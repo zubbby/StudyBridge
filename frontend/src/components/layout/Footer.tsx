@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Mail, Phone, Instagram, Facebook } from 'lucide-react';
 import { SITE_CONFIG, WHATSAPP_URL } from '@/lib/constants';
-import { useSiteConfigContext } from '@/contexts/SiteConfigContext';
 import { Logo } from '@/components/common/Logo';
 
 const FOOTER_LINKS = {
@@ -44,25 +43,19 @@ const TikTokIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
 
 export const Footer: React.FC = () => {
   const year = new Date().getFullYear();
-  const { config } = useSiteConfigContext();
 
-  // Use dynamic config if available, fallback to static constants
-  const siteInfo = config?.site || {
+  const siteInfo = {
     name: SITE_CONFIG.name,
     tagline: SITE_CONFIG.tagline,
     description: SITE_CONFIG.description,
   };
 
-  const contactInfo = config?.contact || {
+  const contactInfo = {
     email: SITE_CONFIG.email.primary,
     phone: {
       display: SITE_CONFIG.phone.display,
       primary: SITE_CONFIG.phone.primary,
       secondary: SITE_CONFIG.phone.secondary,
-    },
-    whatsapp: {
-      number: SITE_CONFIG.whatsapp.number,
-      message: SITE_CONFIG.whatsapp.message,
     },
     addresses: {
       nigeria: SITE_CONFIG.address.nigeria,
@@ -70,9 +63,7 @@ export const Footer: React.FC = () => {
     },
   };
 
-  const whatsappUrl = config?.contact?.whatsapp
-    ? `https://wa.me/${config.contact.whatsapp.number}?text=${encodeURIComponent(config.contact.whatsapp.message)}`
-    : WHATSAPP_URL;
+  const whatsappUrl = WHATSAPP_URL;
 
   return (
     <footer
@@ -99,7 +90,7 @@ export const Footer: React.FC = () => {
             </div>
 
             <p className="mb-6 max-w-sm text-body-sm leading-relaxed text-white/65">
-              {siteInfo.description || "Premier study abroad consultancy. We guide students from first consultation through to arrival at their study destination."}
+              {siteInfo.description}
             </p>
 
             {/* Contact info */}

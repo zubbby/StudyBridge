@@ -37,6 +37,34 @@ const container = {
 const HERO_BG_IMAGE =
   'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=80';
 
+// Static Team Data
+const TEAM_MEMBERS = [
+  {
+    initials: 'AO',
+    name: 'Agbodike Onyekachukwu Richard',
+    role: 'Chief Executive Officer',
+    desc: 'Authorized representative and lead consultant. Oversees all institutional partnerships, official correspondence, and strategic direction.',
+    badges: ['Japan Immigration Specialist', 'COE Expert', 'Company Signatory'],
+    color: 'bg-brand-navy-500',
+  },
+  {
+    initials: 'AC',
+    name: 'Admissions Consultant',
+    role: 'School Relations Lead',
+    desc: 'Manages direct relationships with partner schools in Japan. Oversees all application submissions and school-side correspondence.',
+    badges: ['Japan Resident', 'School Network Manager'],
+    color: 'bg-brand-red-500',
+  },
+  {
+    initials: 'LC',
+    name: 'Language Coach',
+    role: 'N5 Program Lead',
+    desc: 'Leads the N5 Japanese language preparation curriculum. Issues 150-hour certifications and prepares students for school interviews.',
+    badges: ['JLPT N2 Certified', 'Language Instructor'],
+    color: 'bg-brand-gold-500',
+  },
+];
+
 const About: React.FC = () => {
   useHashScroll(80);
   
@@ -340,32 +368,7 @@ const About: React.FC = () => {
             viewport={{ once: true }}
             className="grid gap-6 md:grid-cols-3"
           >
-            {[
-              {
-                initials: 'AO',
-                name: 'Agbodike Onyekachukwu Richard',
-                role: 'Chief Executive Officer',
-                desc: 'Authorized representative and lead consultant. Oversees all institutional partnerships, official correspondence, and strategic direction.',
-                badges: ['Japan Immigration Specialist', 'COE Expert', 'Company Signatory'],
-                color: 'bg-brand-navy-500',
-              },
-              {
-                initials: 'AC',
-                name: 'Admissions Consultant',
-                role: 'School Relations Lead',
-                desc: 'Manages direct relationships with partner schools in Japan. Oversees all application submissions and school-side correspondence.',
-                badges: ['Japan Resident', 'School Network Manager'],
-                color: 'bg-brand-red-500',
-              },
-              {
-                initials: 'LC',
-                name: 'Language Coach',
-                role: 'N5 Program Lead',
-                desc: 'Leads the N5 Japanese language preparation curriculum. Issues 150-hour certifications and prepares students for school interviews.',
-                badges: ['JLPT N2 Certified', 'Language Instructor'],
-                color: 'bg-brand-gold-500',
-              },
-            ].map((member) => (
+            {TEAM_MEMBERS.map((member) => (
               <motion.div
                 key={member.name}
                 variants={fadeUp}

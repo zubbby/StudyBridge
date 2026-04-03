@@ -1,17 +1,26 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence, useMotionValue } from 'framer-motion';
-import { Menu, X, ChevronDown, Sparkles } from 'lucide-react';
+import { Menu, X, Sparkles } from 'lucide-react';
 import { useScrollPosition } from '@/hooks/useScrollPosition';
-import { useNavigation } from '@/hooks/useDynamicContent';
 import { WHATSAPP_URL } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/Button';
 import { Logo } from '@/components/common/Logo';
 import type { NavItem } from '@/types';
 
+// Static Navigation Items
+const NAV_ITEMS: NavItem[] = [
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/services' },
+  { label: 'Process', href: '/process' },
+  { label: 'About', href: '/about' },
+  { label: 'Testimonials', href: '/testimonials' },
+  { label: 'Contact', href: '/contact' },
+];
+
 // ------------------------------------
-// Magnetic Link Component - Premium hover effect
+// Magnetic Link Component
 // ------------------------------------
 interface MagneticLinkProps {
   children: React.ReactNode;
@@ -24,7 +33,7 @@ interface MagneticLinkProps {
 const MagneticLink: React.FC<MagneticLinkProps> = ({ children, to, className, isActive, isScrolled }) => {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  
+
   const handleMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
@@ -103,67 +112,6 @@ const ShimmerButton: React.FC<{
 };
 
 // ------------------------------------
-// Glassmorphism Dropdown - Premium styling
-// ------------------------------------
-interface DropdownProps {
-  items: NavItem[];
-  isOpen: boolean;
-  isScrolled?: boolean;
-}
-
-const Dropdown: React.FC<DropdownProps> = ({ items, isOpen, isScrolled }) => {
-  if (!items?.length) return null;
-
-  return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div
-          initial={{ opacity: 0, y: 10, scale: 0.95 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 10, scale: 0.95 }}
-          transition={{ duration: 0.2, ease: [0.4, 0, 0.2, 1] }}
-          className={cn(
-            'absolute left-0 top-full z-50 mt-3 min-w-[260px] overflow-hidden rounded-2xl p-2',
-            'backdrop-blur-xl',
-            isScrolled
-              ? 'bg-white/95 shadow-2xl ring-1 ring-black/5'
-              : 'bg-brand-navy-900/95 shadow-2xl ring-1 ring-white/10'
-          )}
-        >
-          <div className="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent pointer-events-none" />
-          {items.map((item, index) => (
-            <motion.div
-              key={item.href}
-              initial={{ opacity: 0, x: -10 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: index * 0.05, duration: 0.2 }}
-            >
-              <Link
-                to={item.href}
-                className={cn(
-                  'group relative flex items-center gap-3 rounded-xl px-4 py-3 text-body-sm font-medium transition-all duration-200',
-                  'hover:translate-x-1',
-                  isScrolled
-                    ? 'text-gray-700 hover:bg-brand-navy-50 hover:text-brand-navy-500'
-                    : 'text-white/80 hover:bg-white/10 hover:text-white'
-                )}
-              >
-                <div className={cn(
-                  'h-1.5 w-1.5 rounded-full transition-transform scale-0 group-hover:scale-100',
-                  isScrolled ? 'bg-brand-red-500' : 'bg-brand-red-400'
-                )} />
-                <span>{item.label}</span>
-                <span className="ml-auto opacity-0 group-hover:opacity-100 transition-opacity">→</span>
-              </Link>
-            </motion.div>
-          ))}
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-};
-
-// ------------------------------------
 // Scroll Progress Indicator
 // ------------------------------------
 const ScrollProgress: React.FC = () => {
@@ -197,12 +145,10 @@ const ScrollProgress: React.FC = () => {
 export const Navbar: React.FC = () => {
   const { isScrolled } = useScrollPosition(40);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const location = useLocation();
-  const { data: navigation } = useNavigation();
 
   const closeMobile = () => setMobileOpen(false);
-  const navItems = navigation?.main?.length ? navigation.main : [];
+  const navItems = NAV_ITEMS;
 
   return (
     <>
@@ -227,7 +173,7 @@ export const Navbar: React.FC = () => {
             {isScrolled && (
               <div className="absolute -inset-[1px] rounded-2xl bg-gradient-to-r from-brand-red-500/20 via-brand-navy-500/20 to-brand-red-500/20 opacity-50 blur-sm" />
             )}
-            
+
             <nav
               aria-label="Site navigation"
               className="relative flex items-center justify-between gap-4 px-4 py-3 lg:gap-6 lg:px-6"
@@ -300,65 +246,21 @@ export const Navbar: React.FC = () => {
                 className="hidden items-center gap-1 lg:flex"
               >
                 {navItems.map((item) => {
-                  const hasChildren = !!item.children?.length;
                   const isActive = location.pathname === item.href;
-                  const isDropdownOpen = activeDropdown === item.label;
 
                   return (
                     <li
                       key={item.label}
                       role="none"
                       className="relative"
-                      onMouseEnter={() => hasChildren && setActiveDropdown(item.label)}
-                      onMouseLeave={() => setActiveDropdown(null)}
                     >
-                      <div className="flex items-center">
-                        {hasChildren ? (
-                          <>
-                            <MagneticLink
-                              to={item.href}
-                              isActive={isActive}
-                              isScrolled={isScrolled}
-                            >
-                              {item.label}
-                            </MagneticLink>
-                            
-                            {/* Animated chevron */}
-                            <motion.button
-                              type="button"
-                              className={cn(
-                                'flex items-center rounded-lg px-1 py-2 text-sm transition-all duration-200',
-                                isScrolled
-                                  ? 'text-gray-600 hover:text-brand-navy-500'
-                                  : 'text-white/70 hover:text-white'
-                              )}
-                              animate={{ rotate: isDropdownOpen ? 180 : 0 }}
-                              transition={{ duration: 0.2 }}
-                              aria-haspopup="true"
-                              aria-expanded={isDropdownOpen}
-                              onClick={() => setActiveDropdown(isDropdownOpen ? null : item.label)}
-                            >
-                              <ChevronDown className="h-4 w-4" />
-                            </motion.button>
-                          </>
-                        ) : (
-                          <MagneticLink
-                            to={item.href}
-                            isActive={isActive}
-                            isScrolled={isScrolled}
-                          >
-                            {item.label}
-                          </MagneticLink>
-                        )}
-                      </div>
-
-                      {hasChildren && (
-                        <Dropdown
-                          items={item.children!}
-                          isOpen={isDropdownOpen}
-                          isScrolled={isScrolled}
-                        />
-                      )}
+                      <MagneticLink
+                        to={item.href}
+                        isActive={isActive}
+                        isScrolled={isScrolled}
+                      >
+                        {item.label}
+                      </MagneticLink>
                     </li>
                   );
                 })}
@@ -446,28 +348,6 @@ export const Navbar: React.FC = () => {
                     >
                       {item.label}
                     </Link>
-
-                    {item.children?.length ? (
-                      <div className="ml-4 space-y-1 pb-2">
-                        {item.children.map((child, childIndex) => (
-                          <motion.div
-                            key={child.href}
-                            initial={{ opacity: 0, x: -10 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: index * 0.05 + childIndex * 0.03 }}
-                          >
-                            <Link
-                              to={child.href}
-                              className="flex items-center gap-2 rounded-lg px-4 py-2 text-body-sm font-medium text-gray-600 transition-all hover:text-brand-red-500 hover:translate-x-1"
-                              onClick={closeMobile}
-                            >
-                              <span className="h-1 w-1 rounded-full bg-brand-red-400" />
-                              {child.label}
-                            </Link>
-                          </motion.div>
-                        ))}
-                      </div>
-                    ) : null}
                   </motion.div>
                 ))}
 

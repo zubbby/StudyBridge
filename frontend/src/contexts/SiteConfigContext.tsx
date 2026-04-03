@@ -1,7 +1,7 @@
 import React, { createContext, useContext, ReactNode } from 'react';
-import { useSiteConfig } from '@/hooks/useApi';
+import { SITE_CONFIG } from '@/lib/constants';
 
-// Types based on backend API response
+// Types
 interface SiteInfo {
   name: string;
   tagline: string;
@@ -27,41 +27,49 @@ interface ContactInfo {
 }
 
 interface IntakeInfo {
-  id: number;
   next_intake: string;
   application_deadline: string;
-  preparation_start: string;
-  is_active: boolean;
-}
-
-interface RequiredDocument {
-  name: string;
-  description: string;
-  is_required: boolean;
-}
-
-interface TrustBadge {
-  icon: string;
-  value: string;
-  suffix: string;
-  label: string;
-  is_verified: boolean;
 }
 
 interface SiteConfigData {
   site: SiteInfo;
   contact: ContactInfo;
-  intake: IntakeInfo | null;
-  required_documents: RequiredDocument[];
-  trust_badges: TrustBadge[];
+  intake: IntakeInfo;
 }
 
 interface SiteConfigContextType {
-  config: SiteConfigData | null;
-  isLoading: boolean;
-  isError: boolean;
-  error: Error | null;
+  config: SiteConfigData;
 }
+
+// Static config data
+const STATIC_CONFIG: SiteConfigData = {
+  site: {
+    name: SITE_CONFIG.name,
+    tagline: 'Study Abroad Consultancy',
+    description: SITE_CONFIG.description,
+    url: SITE_CONFIG.url,
+  },
+  contact: {
+    email: SITE_CONFIG.email.primary,
+    phone: {
+      display: SITE_CONFIG.phone.display,
+      primary: SITE_CONFIG.phone.primary,
+      secondary: SITE_CONFIG.phone.secondary,
+    },
+    whatsapp: {
+      number: SITE_CONFIG.whatsapp.number,
+      message: SITE_CONFIG.whatsapp.message,
+    },
+    addresses: {
+      nigeria: SITE_CONFIG.address.nigeria,
+      japan: SITE_CONFIG.address.japan,
+    },
+  },
+  intake: {
+    next_intake: 'January 2026',
+    application_deadline: 'September 30, 2025',
+  },
+};
 
 const SiteConfigContext = createContext<SiteConfigContextType | undefined>(undefined);
 
@@ -78,13 +86,8 @@ interface SiteConfigProviderProps {
 }
 
 export const SiteConfigProvider: React.FC<SiteConfigProviderProps> = ({ children }) => {
-  const { data, isLoading, isError, error } = useSiteConfig();
-
   const value: SiteConfigContextType = {
-    config: data || null,
-    isLoading,
-    isError,
-    error: error || null,
+    config: STATIC_CONFIG,
   };
 
   return (
@@ -94,16 +97,15 @@ export const SiteConfigProvider: React.FC<SiteConfigProviderProps> = ({ children
   );
 };
 
-// Helper hook for getting config with fallback to static values
+// Helper hook for getting config
 export const useDynamicConfig = () => {
-  const { config, isLoading } = useSiteConfigContext();
-  
+  const { config } = useSiteConfigContext();
+
   return {
     config,
-    isLoading,
-    // Helper to get config value with fallback
-    getConfig: <K extends keyof SiteConfigData>(key: K, fallback: SiteConfigData[K]): SiteConfigData[K] => {
-      return config?.[key] ?? fallback;
+    isLoading: false,
+    getConfig: <K extends keyof SiteConfigData>(key: K): SiteConfigData[K] => {
+      return config[key];
     },
   };
 };
