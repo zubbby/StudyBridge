@@ -6,37 +6,17 @@ import {
   Wrench,
   FlaskConical,
   CheckCircle,
-  ArrowRight,
-  MapPin,
-  Calendar,
-  Clock,
-  Wallet,
-  Briefcase,
   ChevronDown,
 } from 'lucide-react';
 import { SEOHead } from '@/components/common/SEOHead';
 import { Button } from '@/components/ui/Button';
 import { SITE_CONFIG } from '@/lib/constants';
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0 },
-};
-
-const container = {
-  hidden: {},
-  show: {
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
-};
-
 // Hero background image - Japan temple/shrine
 const HERO_BG_IMAGE =
   'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1920&q=80';
 
-type TabId = 'programs' | 'visa' | 'costs' | 'cities' | 'timeline' | 'faq';
+type TabId = 'programs' | 'visa' | 'cities' | 'faq';
 
 const StudyInJapan: React.FC = () => {
   const [activeTab, setActiveTab] = useState<TabId>('programs');
@@ -45,9 +25,7 @@ const StudyInJapan: React.FC = () => {
   const tabs = [
     { id: 'programs' as TabId, label: 'Programs' },
     { id: 'visa' as TabId, label: 'Visa Guide' },
-    { id: 'costs' as TabId, label: 'Costs' },
     { id: 'cities' as TabId, label: 'City Guides' },
-    { id: 'timeline' as TabId, label: 'Timeline' },
     { id: 'faq' as TabId, label: 'FAQ' },
   ];
 
@@ -60,7 +38,6 @@ const StudyInJapan: React.FC = () => {
       desc: 'Intensive Japanese language programs typically lasting 1-2 years. The primary entry pathway for most Nigerian students. Leads to university admission or vocational college pathways.',
       details: [
         { label: 'Duration', value: '6 months - 2 years' },
-        { label: 'Tuition (per year)', value: '¥700,000 - ¥1,000,000' },
         { label: 'Intakes', value: 'April & October' },
         { label: 'Entry Requirement', value: 'N5 Level + 150hrs Cert' },
       ],
@@ -73,7 +50,6 @@ const StudyInJapan: React.FC = () => {
       desc: 'Full 4-year undergraduate degrees at Japanese national or private universities. Typically requires language school completion first and N2 or higher Japanese proficiency.',
       details: [
         { label: 'Duration', value: '4 years' },
-        { label: 'Tuition (per year)', value: '¥500,000 - ¥2,000,000' },
         { label: 'Intakes', value: 'April (primary)' },
         { label: 'Entry Requirement', value: 'N2/N1 + Language School' },
       ],
@@ -86,7 +62,6 @@ const StudyInJapan: React.FC = () => {
       desc: 'Specialized vocational programs in IT, business, culinary arts, fashion, and more. Shorter than universities with strong industry connections and job placement rates.',
       details: [
         { label: 'Duration', value: '2 years' },
-        { label: 'Tuition (per year)', value: '¥600,000 - ¥1,200,000' },
         { label: 'Intakes', value: 'April & October' },
         { label: 'Entry Requirement', value: 'N2 + Language School' },
       ],
@@ -99,7 +74,6 @@ const StudyInJapan: React.FC = () => {
       desc: 'Postgraduate research degrees at Japanese universities. Many programs available in English. Strong MEXT scholarship opportunities available at this level.',
       details: [
         { label: 'Duration', value: '2-5 years' },
-        { label: 'Tuition (per year)', value: '¥520,000 - ¥800,000' },
         { label: 'Intakes', value: 'April & October' },
         { label: 'Entry Requirement', value: "Bachelor's Degree + N2" },
       ],
@@ -148,7 +122,6 @@ const StudyInJapan: React.FC = () => {
     'Sponsor Bank Statement (30M NGN)',
     '150-Hour Language Certificate',
     'School Acceptance Letter',
-    'Evidence of Tuition Fee Payment',
   ];
 
   const cities = [
@@ -157,17 +130,15 @@ const StudyInJapan: React.FC = () => {
       region: 'Kanto Region',
       tagline: "Japan's Capital",
       desc: "The world's largest metropolitan area. Unrivalled in opportunities, cultural exposure, and school options. Most international students choose Tokyo for the experience and career prospects.",
-      cost: '¥100,000 - ¥155,000',
-      tags: ['Most Expensive', 'Best Nightlife', 'Most Jobs'],
+      tags: ['Best Nightlife', 'Most Jobs'],
       tagColors: ['bg-brand-navy-100 text-brand-navy-500', 'bg-brand-red-100 text-brand-red-500', 'bg-brand-gold-100 text-brand-gold-600'],
     },
     {
       name: 'Osaka',
       region: 'Kansai Region',
       tagline: "Japan's Kitchen",
-      desc: "Japan's second city and arguably its most vibrant. Known for incredible food, friendly locals (Osakans have a reputation for warmth), and lower costs than Tokyo.",
-      cost: '¥80,000 - ¥130,000',
-      tags: ['Food Capital', 'Friendly Locals', 'Affordable'],
+      desc: "Japan's second city and arguably its most vibrant. Known for incredible food, friendly locals (Osakans have a reputation for warmth), and a welcoming atmosphere for international students.",
+      tags: ['Food Capital', 'Friendly Locals'],
       tagColors: ['bg-brand-navy-100 text-brand-navy-500', 'bg-brand-red-100 text-brand-red-500', 'bg-green-100 text-green-600'],
     },
     {
@@ -175,7 +146,6 @@ const StudyInJapan: React.FC = () => {
       region: 'Kansai Region',
       tagline: 'Cultural Heart',
       desc: "Japan's ancient capital. Slower-paced, deeply cultural, and surrounded by temples, shrines, and natural beauty. Ideal for students seeking a more traditional Japanese immersion.",
-      cost: '¥75,000 - ¥120,000',
       tags: ['UNESCO Sites', 'Cultural Deep Dive', 'Peaceful'],
       tagColors: ['bg-brand-navy-100 text-brand-navy-500', 'bg-brand-gold-100 text-brand-gold-600', 'bg-green-100 text-green-600'],
     },
@@ -183,20 +153,10 @@ const StudyInJapan: React.FC = () => {
       name: 'Fukuoka',
       region: 'Kyushu Region',
       tagline: 'Gateway City',
-      desc: "Japan's fastest-growing major city. The closest Japanese city to Korea and China, making it a true international hub. Compact, navigable, and significantly more affordable than Tokyo.",
-      cost: '¥70,000 - ¥110,000',
-      tags: ['Most Affordable', 'Fast Growing', 'International Hub'],
+      desc: "Japan's fastest-growing major city. The closest Japanese city to Korea and China, making it a true international hub. Compact, navigable, and welcoming to international students.",
+      tags: ['Fast Growing', 'International Hub'],
       tagColors: ['bg-green-100 text-green-600', 'bg-brand-red-100 text-brand-red-500', 'bg-brand-navy-100 text-brand-navy-500'],
     },
-  ];
-
-  const timeline = [
-    { month: 'Mar-Apr', title: 'March - April 2026', desc: 'Book free consultation. Assess eligibility. Enroll in N5 language preparation program immediately. Begin document checklist.' },
-    { month: 'Apr-Jun', title: 'April - June 2026', desc: 'Complete 150-hour N5 program. Receive language certificate. Gather all required documents: passport, WAEC/degree, sponsor statement. Interview coaching begins.' },
-    { month: 'Jun-Jul', title: 'June - July 2026', desc: 'We submit your complete application to the Japanese language school. School admissions review. School interview (coached by us). Application accepted.' },
-    { month: 'Jul-Aug', title: 'July - August 2026', desc: 'School submits your COE application to Japanese Immigration. 4-8 week processing window. We track and communicate updates throughout.' },
-    { month: 'Sep', title: 'September 2026', desc: 'COE received. Visa application submitted at Japanese Embassy in Abuja. 5-7 day processing. Visa collected. Accommodation confirmed.' },
-    { month: 'Oct', title: 'October 2026', desc: 'Departure for Japan. Arrive, check into accommodation, attend school orientation. Your Japanese journey begins.', highlight: true },
   ];
 
   const faqs = [
@@ -214,11 +174,7 @@ const StudyInJapan: React.FC = () => {
     },
     {
       q: 'Can I work part-time while studying in Japan?',
-      a: 'Yes. Japanese student visa holders are permitted to work up to 28 hours per week during the school term and full-time during official vacation periods. This can significantly offset living costs for diligent students.',
-    },
-    {
-      q: 'How long does the entire process take?',
-      a: 'From your first consultation to departing for Japan, the process typically takes 4 to 7 months depending on when you start and the intake you are targeting. Our next intake is October 2026, making March/April 2026 the ideal time to start.',
+      a: 'Yes. Japanese student visa holders are permitted to work during the school term and full-time during official vacation periods with proper work authorization from immigration.',
     },
     {
       q: 'Why choose Study Bridge over a general consultancy?',
@@ -358,7 +314,7 @@ const StudyInJapan: React.FC = () => {
                 <p className="mb-4 text-body-md text-gray-600">
                   Not sure which program fits your background? Let us assess your profile.
                 </p>
-                <Button as="a" href="/contact" variant="primary">
+                <Button as="a" href="/contact" variant="primary" className="!text-white">
                   Get Program Recommendation
                 </Button>
               </div>
@@ -434,128 +390,6 @@ const StudyInJapan: React.FC = () => {
             </motion.div>
           )}
 
-          {/* Costs Tab */}
-          {activeTab === 'costs' && (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
-            >
-              <div className="mb-8">
-                <span className="mb-2 inline-block rounded-full bg-brand-gold-100 px-3 py-1 text-label-sm font-semibold uppercase tracking-wider text-brand-gold-600">
-                  Financial Planning
-                </span>
-                <h2 className="mb-4 text-display-sm font-bold text-brand-navy-500">
-                  Cost of Studying in Japan
-                </h2>
-                <p className="text-body-md text-gray-600">
-                  A realistic, honest breakdown of what studying in Japan costs. All amounts in
-                  Japanese Yen (¥). 1 USD ≈ 155 JPY as of 2025.
-                </p>
-              </div>
-
-              <div className="grid gap-6 md:grid-cols-2">
-                <div className="rounded-2xl bg-white p-6 shadow-card">
-                  <h3 className="mb-4 text-body-md font-bold text-brand-navy-500">
-                    Tuition Fees (Per Year)
-                  </h3>
-                  {[
-                    { label: 'Language School', value: '¥700,000 - ¥1,000,000' },
-                    { label: 'National University', value: '¥535,800 (fixed)' },
-                    { label: 'Private University', value: '¥1,000,000 - ¥2,000,000' },
-                    { label: 'Vocational College', value: '¥600,000 - ¥1,200,000' },
-                  ].map((item) => (
-                    <div
-                      key={item.label}
-                      className="flex justify-between border-b border-gray-100 py-3 last:border-0"
-                    >
-                      <span className="text-body-sm text-gray-600">{item.label}</span>
-                      <span className="text-body-sm font-semibold text-brand-navy-500">
-                        {item.value}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="rounded-2xl bg-white p-6 shadow-card">
-                  <h3 className="mb-4 text-body-md font-bold text-brand-navy-500">
-                    Monthly Living Costs
-                  </h3>
-                  {[
-                    { label: 'Accommodation (shared)', value: '¥30,000 - ¥70,000' },
-                    { label: 'Food (cooking at home)', value: '¥20,000 - ¥35,000' },
-                    { label: 'Transport (IC card)', value: '¥5,000 - ¥15,000' },
-                    { label: 'Utilities + Phone', value: '¥8,000 - ¥15,000' },
-                    { label: 'Personal / Misc', value: '¥10,000 - ¥20,000' },
-                  ].map((item) => (
-                    <div
-                      key={item.label}
-                      className="flex justify-between border-b border-gray-100 py-2 last:border-0"
-                    >
-                      <span className="text-body-xs text-gray-600">{item.label}</span>
-                      <span className="text-body-xs font-semibold text-brand-navy-500">
-                        {item.value}
-                      </span>
-                    </div>
-                  ))}
-                  <div className="mt-3 flex justify-between border-t-2 border-brand-navy-500 pt-3">
-                    <span className="text-body-sm font-bold text-gray-700">Total Monthly</span>
-                    <span className="text-body-sm font-bold text-brand-red-500">
-                      ¥73,000 - ¥155,000
-                    </span>
-                  </div>
-                </div>
-
-                <div className="rounded-2xl bg-white p-6 shadow-card">
-                  <h3 className="mb-4 text-body-md font-bold text-brand-navy-500">
-                    One-Time Initial Costs
-                  </h3>
-                  {[
-                    { label: 'School Admission Fee', value: '¥50,000 - ¥100,000' },
-                    { label: 'Housing Deposit', value: '¥60,000 - ¥150,000' },
-                    { label: 'National Health Insurance', value: '¥20,000 - ¥30,000' },
-                    { label: 'Airfare (Nigeria - Japan)', value: '¥200,000 - ¥350,000' },
-                    { label: 'Initial Supplies & Setup', value: '¥50,000 - ¥100,000' },
-                  ].map((item) => (
-                    <div
-                      key={item.label}
-                      className="flex justify-between border-b border-gray-100 py-2 last:border-0"
-                    >
-                      <span className="text-body-xs text-gray-600">{item.label}</span>
-                      <span className="text-body-xs font-semibold text-brand-navy-500">
-                        {item.value}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="rounded-2xl bg-brand-navy-50 p-6">
-                  <div className="mb-3 flex items-center gap-2">
-                    <Briefcase className="h-5 w-5 text-brand-navy-500" />
-                    <h4 className="text-body-sm font-bold text-brand-navy-500">
-                      Student Work Rights
-                    </h4>
-                  </div>
-                  <p className="mb-3 text-body-xs text-gray-600">
-                    Student visa holders can work up to{' '}
-                    <strong className="text-brand-navy-500">28 hours per week</strong> during
-                    the school term and full-time during official vacation periods.
-                  </p>
-                  <div className="rounded-xl bg-white p-3">
-                    <div className="flex justify-between text-body-xs">
-                      <span className="text-gray-600">Min. wage avg (2025)</span>
-                      <span className="font-semibold text-brand-navy-500">¥1,000-¥1,200/hr</span>
-                    </div>
-                    <div className="flex justify-between text-body-xs">
-                      <span className="text-gray-600">Monthly earnings (20hrs)</span>
-                      <span className="font-semibold text-brand-navy-500">≈ ¥80,000 - ¥96,000</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          )}
-
           {/* Cities Tab */}
           {activeTab === 'cities' && (
             <motion.div
@@ -590,12 +424,6 @@ const StudyInJapan: React.FC = () => {
                     </div>
                     <div className="p-5">
                       <p className="mb-3 text-body-sm text-gray-600">{city.desc}</p>
-                      <div className="flex justify-between border-b border-gray-100 py-2">
-                        <span className="text-body-xs text-gray-600">Monthly cost estimate</span>
-                        <span className="text-body-xs font-bold text-brand-red-500">
-                          {city.cost}
-                        </span>
-                      </div>
                       <div className="mt-3 flex flex-wrap gap-2">
                         {city.tags.map((tag, idx) => (
                           <span
@@ -609,84 +437,6 @@ const StudyInJapan: React.FC = () => {
                     </div>
                   </div>
                 ))}
-              </div>
-            </motion.div>
-          )}
-
-          {/* Timeline Tab */}
-          {activeTab === 'timeline' && (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
-              className="grid gap-8 lg:grid-cols-2"
-            >
-              <div>
-                <span className="mb-2 inline-block rounded-full bg-brand-red-100 px-3 py-1 text-label-sm font-semibold uppercase tracking-wider text-brand-red-500">
-                  Application Timeline
-                </span>
-                <h2 className="mb-4 text-display-sm font-bold text-brand-navy-500">
-                  October 2026 Intake - Your Timeline
-                </h2>
-                <p className="mb-6 text-body-md text-gray-600">
-                  A realistic month-by-month guide to meeting the October 2026 intake. Start
-                  immediately to ensure comfortable margins.
-                </p>
-
-                <div className="space-y-4">
-                  {timeline.map((item, idx) => (
-                    <div key={item.month} className="flex gap-4">
-                      <div
-                        className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold text-white ${
-                          item.highlight ? 'bg-brand-red-500' : 'bg-brand-navy-500'
-                        }`}
-                      >
-                        {idx + 1}
-                      </div>
-                      <div>
-                        <h4 className="text-body-sm font-bold text-brand-navy-500">
-                          {item.title}
-                        </h4>
-                        <p className="text-body-xs text-gray-600">{item.desc}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="space-y-4">
-                <div className="rounded-2xl bg-brand-navy-500 p-6 text-white">
-                  <h4 className="mb-3 text-body-md font-bold">Why Start Now?</h4>
-                  <p className="mb-4 text-body-sm text-white/80">
-                    The October 2026 intake is approximately 7 months away. The N5 program alone
-                    takes 8-12 weeks. Delaying by even 4 weeks significantly tightens every
-                    subsequent stage and increases risk of missing the intake entirely.
-                  </p>
-                  <Button as="a" href="/contact" variant="primary" fullWidth>
-                    Start Preparation Now
-                  </Button>
-                </div>
-
-                <div className="rounded-2xl bg-white p-6 shadow-card">
-                  <h4 className="mb-4 text-body-md font-bold text-brand-navy-500">
-                    Intake Calendar
-                  </h4>
-                  {[
-                    { label: 'October 2026', status: 'Applications Open', color: 'text-green-600' },
-                    { label: 'April 2027', status: 'Plan Ahead', color: 'text-brand-gold-600' },
-                    { label: 'October 2027', status: 'Future Intake', color: 'text-brand-gold-600' },
-                  ].map((intake) => (
-                    <div
-                      key={intake.label}
-                      className="flex justify-between border-b border-gray-100 py-2 last:border-0"
-                    >
-                      <span className="text-body-sm text-gray-700">{intake.label}</span>
-                      <span className={`text-body-sm font-semibold ${intake.color}`}>
-                        {intake.status}
-                      </span>
-                    </div>
-                  ))}
-                </div>
               </div>
             </motion.div>
           )}

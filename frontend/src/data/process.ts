@@ -5,12 +5,10 @@ export const PROCESS_STEPS: ProcessStep[] = [
     step:        1,
     icon:        'Phone',
     title:       'Free Consultation',
-    description: 'Book a free 30-minute consultation with our advisor. We assess your profile, answer every question, and outline your personalised Japan study pathway.',
-    duration:    '30 minutes',
+    description: 'Book a free consultation with our advisor. We assess your profile, answer every question, and outline your personalised Japan study pathway.',
     details: [
       'Eligibility assessment',
       'Program and city recommendations',
-      'Cost and timeline overview',
       'No pressure, no commitment',
     ],
   },
@@ -18,8 +16,8 @@ export const PROCESS_STEPS: ProcessStep[] = [
     step:        2,
     icon:        'BookOpen',
     title:       'Enroll in Preparation Program',
-    description: 'Begin your N5 Japanese language preparation and interview coaching immediately. Our 150-hour curriculum runs online and in-person.',
-    duration:    '8-12 weeks',
+    description: 'Begin your N5 Japanese language preparation and interview coaching immediately. Our curriculum runs online and in-person.',
+    duration: '',
     details: [
       'N5 Japanese language classes begin',
       'Interview preparation sessions',
@@ -32,7 +30,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     icon:        'FileText',
     title:       'Document Collection',
     description: 'We provide a precise checklist and guide you through gathering every document: passport, academic certificates, sponsor bank statements, and more.',
-    duration:    '2-4 weeks',
+    duration: '',
     details: [
       'International passport verification',
       'WAEC or degree certificate',
@@ -45,7 +43,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     icon:        'Send',
     title:       'School Application',
     description: 'We submit your complete application package to the Japanese language school, manage all correspondence, and confirm your acceptance.',
-    duration:    '4-8 weeks',
+    duration: '',
     details: [
       'Application form completion',
       'Document submission to school',
@@ -58,7 +56,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     icon:        'Shield',
     title:       'COE Application & Approval',
     description: 'The school applies to Japanese Immigration for your Certificate of Eligibility. We monitor progress and resolve any queries that arise.',
-    duration:    '4-8 weeks',
+    duration: '',
     details: [
       'School submits COE to immigration',
       'Progress tracking and updates to you',
@@ -71,7 +69,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     icon:        'Stamp',
     title:       'Visa Application',
     description: 'With your COE in hand, we guide your student visa application at the Japanese Embassy in Abuja or Consulate in Lagos.',
-    duration:    '1-2 weeks',
+    duration: '',
     details: [
       'Embassy appointment booking',
       'Visa form preparation',
@@ -84,7 +82,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     icon:        'Home',
     title:       'Accommodation & Arrival Prep',
     description: 'We help you secure accommodation in Japan before departure and provide a comprehensive arrival guide so you land with confidence.',
-    duration:    '2-3 weeks',
+    duration: '',
     details: [
       'Accommodation options and application',
       'Pre-departure briefing',
@@ -97,7 +95,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     icon:        'Plane',
     title:       'Departure to Japan',
     description: 'You depart for Japan fully prepared. Our support continues after arrival to ensure your smooth settling-in.',
-    duration:    'Your new life begins',
+    duration: '',
     details: [
       'Flight guidance and tips',
       'Airport arrival walkthrough',

@@ -3,12 +3,12 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { motion } from 'framer-motion';
-import { Send, Phone, Mail, MapPin, MessageCircle } from 'lucide-react';
+import { Send, Phone, Mail, MessageCircle } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { SEOHead } from '@/components/common/SEOHead';
 import { Button } from '@/components/ui/Button';
 import { Accordion } from '@/components/ui/Accordion';
-import { SITE_CONFIG, WHATSAPP_URL, FAQS as FAQ_DATA } from '@/lib/constants';
+import { SITE_CONFIG, WHATSAPP_URL } from '@/lib/constants';
 import { FAQS } from '@/data/faqs';
 import { cn } from '@/lib/utils';
 
@@ -415,7 +415,7 @@ const Contact: React.FC = () => {
                       size="lg"
                       fullWidth
                       isLoading={isSubmitting}
-                      className="mt-6"
+                      className="!text-white mt-6"
                       rightIcon={!isSubmitting ? <Send className="h-5 w-5" aria-hidden="true" /> : undefined}
                       aria-label="Submit your consultation request"
                     >

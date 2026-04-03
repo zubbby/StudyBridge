@@ -19,7 +19,6 @@ const FOOTER_LINKS = {
     { label: 'Why Study in Japan', href: '/study-in-japan#why' },
     { label: 'Language Schools', href: '/study-in-japan#schools' },
     { label: 'Student Visa Guide', href: '/study-in-japan#visa' },
-    { label: 'Scholarships', href: '/scholarships' },
     { label: 'City Guides', href: '/study-in-japan#cities' },
   ],
   Company: [
@@ -87,7 +86,7 @@ export const Footer: React.FC = () => {
           <div className="lg:col-span-2">
             <div className="mb-6 flex items-center gap-2">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand-red-500 to-brand-navy-300">
-                <Logo width={24} height={24} className="text-white" />
+                <Logo className="text-white" />
               </div>
               <div className="flex flex-col leading-tight">
                 <span className="text-sm font-bold tracking-tight text-white">

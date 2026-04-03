@@ -319,7 +319,7 @@ const Testimonials: React.FC = () => {
               The next intake is October 2026. The students who will share their success stories a
               year from now are the ones starting their preparation today.
             </p>
-            <Button as="a" href="/contact" variant="primary" size="lg">
+            <Button as="a" href="/contact" variant="primary" size="lg" className="!text-white">
               Start My Japan Journey
             </Button>
           </motion.div>

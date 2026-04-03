@@ -5,7 +5,7 @@ import {
   FileText, MessageSquare, BookOpen, Award, Shield, Stamp, Home, ArrowRight, CheckCircle2,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { SERVICES } from '@/data/services';
+import { useServices, SectionSkeleton } from '@/hooks/useDynamicContent';
 import { Button } from '@/components/ui/Button';
 import { cn } from '@/lib/utils';
 
@@ -16,6 +16,21 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
 
 export const ServicesSection: React.FC = () => {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.05 });
+  const { data: services, isLoading, isError } = useServices();
+
+  if (isLoading) {
+    return (
+      <section id="services" className="section-py bg-white" aria-labelledby="services-heading">
+        <div className="container-site">
+          <SectionSkeleton />
+        </div>
+      </section>
+    );
+  }
+
+  if (isError || !services?.length) {
+    return null;
+  }
 
   return (
     <section
@@ -53,7 +68,7 @@ export const ServicesSection: React.FC = () => {
           role="list"
           aria-label="Study Bridge services"
         >
-          {SERVICES.map((service, index) => {
+          {services?.map((service, index) => {
             const Icon = ICON_MAP[service.icon] ?? FileText;
 
             return (
@@ -173,6 +188,7 @@ export const ServicesSection: React.FC = () => {
             variant="primary"
             size="lg"
             rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
+            className="!text-white"
             aria-label="Book a free consultation to find out which services you need"
           >
             Book Free Consultation

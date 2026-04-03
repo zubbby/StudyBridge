@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   BookOpen,
@@ -10,6 +11,7 @@ import {
   Calendar,
   Clock,
   Download,
+  ArrowRight,
 } from 'lucide-react';
 import { SEOHead } from '@/components/common/SEOHead';
 import { Button } from '@/components/ui/Button';
@@ -179,41 +181,45 @@ const Blog: React.FC = () => {
             {/* Main Content */}
             <div className="flex-1">
               {/* Featured Post */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="mb-8 overflow-hidden rounded-3xl border-2 border-brand-red-500 bg-white shadow-card"
-              >
-                <div className="bg-gradient-to-r from-brand-navy-500 to-brand-red-500 p-6 text-white">
-                  <span className="mb-2 inline-block rounded-full bg-white/20 px-3 py-1 text-label-xs font-semibold">
-                    Featured Guide
-                  </span>
-                  <h2 className="text-body-xl font-bold">{featuredPost.title}</h2>
-                </div>
-                <div className="p-6">
-                  <div className="mb-3 flex flex-wrap items-center gap-3">
-                    <span className="rounded-full bg-brand-red-100 px-2 py-0.5 text-label-xs font-semibold text-brand-red-500">
-                      {featuredPost.category}
+              <Link to="/blog/coe-guide" className="block">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  className="mb-8 overflow-hidden rounded-3xl border-2 border-brand-red-500 bg-white shadow-card transition-all hover:shadow-xl cursor-pointer"
+                >
+                  <div className="bg-gradient-to-r from-brand-navy-500 to-brand-red-500 p-6 text-white">
+                    <span className="mb-2 inline-block rounded-full bg-white/20 px-3 py-1 text-label-xs font-semibold">
+                      Featured Guide
                     </span>
-                    <span className="text-body-xs text-gray-500">
-                      {featuredPost.date} · {featuredPost.readTime} · {featuredPost.author}
-                    </span>
+                    <h2 className="text-body-xl font-bold">{featuredPost.title}</h2>
                   </div>
-                  <p className="mb-4 text-body-sm text-gray-600">{featuredPost.excerpt}</p>
-                  <div className="mb-4 flex flex-wrap gap-2">
-                    {featuredPost.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full bg-brand-navy-100 px-2 py-0.5 text-label-xs font-semibold text-brand-navy-500"
-                      >
-                        {tag}
+                  <div className="p-6">
+                    <div className="mb-3 flex flex-wrap items-center gap-3">
+                      <span className="rounded-full bg-brand-red-100 px-2 py-0.5 text-label-xs font-semibold text-brand-red-500">
+                        {featuredPost.category}
                       </span>
-                    ))}
+                      <span className="text-body-xs text-gray-500">
+                        {featuredPost.date} · {featuredPost.readTime} · {featuredPost.author}
+                      </span>
+                    </div>
+                    <p className="mb-4 text-body-sm text-gray-600">{featuredPost.excerpt}</p>
+                    <div className="mb-4 flex flex-wrap gap-2">
+                      {featuredPost.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-full bg-brand-navy-100 px-2 py-0.5 text-label-xs font-semibold text-brand-navy-500"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    <span className="inline-flex items-center text-body-sm font-semibold text-brand-red-500 hover:text-brand-red-600">
+                      Read Full Guide <ArrowRight className="ml-2 h-4 w-4" />
+                    </span>
                   </div>
-                  <Button variant="primary">Read Full Guide</Button>
-                </div>
-              </motion.div>
+                </motion.div>
+              </Link>
 
               {/* Posts Grid */}
               <motion.div
@@ -223,34 +229,38 @@ const Blog: React.FC = () => {
                 viewport={{ once: true }}
                 className="grid gap-6 md:grid-cols-2"
               >
-                {filteredPosts.map((post) => (
-                  <motion.div
-                    key={post.title}
-                    variants={fadeUp}
-                    className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-card transition-all hover:shadow-lg"
-                  >
-                    <div className="bg-brand-navy-500 p-4">
-                      <span className="text-label-xs font-semibold uppercase tracking-wider text-white/80">
-                        {post.category}
-                      </span>
-                    </div>
-                    <div className="p-5">
-                      <span className="mb-2 inline-block rounded-full bg-brand-red-100 px-2 py-0.5 text-label-xs font-semibold text-brand-red-500">
-                        {post.category}
-                      </span>
-                      <div className="mb-2 flex items-center gap-2 text-body-xs text-gray-500">
-                        <Calendar className="h-3 w-3" />
-                        {post.date}
-                        <Clock className="ml-2 h-3 w-3" />
-                        {post.readTime}
-                      </div>
-                      <h3 className="mb-2 text-body-md font-bold text-brand-navy-500">
-                        {post.title}
-                      </h3>
-                      <p className="text-body-xs text-gray-600">{post.excerpt}</p>
-                    </div>
-                  </motion.div>
-                ))}
+                {filteredPosts.map((post) => {
+                  const postSlug = post.title.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+                  return (
+                    <Link key={post.title} to={`/blog/${postSlug}`} className="block">
+                      <motion.div
+                        variants={fadeUp}
+                        className="h-full overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-card transition-all hover:shadow-lg cursor-pointer"
+                      >
+                        <div className="bg-brand-navy-500 p-4">
+                          <span className="text-label-xs font-semibold uppercase tracking-wider text-white/80">
+                            {post.category}
+                          </span>
+                        </div>
+                        <div className="p-5">
+                          <span className="mb-2 inline-block rounded-full bg-brand-red-100 px-2 py-0.5 text-label-xs font-semibold text-brand-red-500">
+                            {post.category}
+                          </span>
+                          <div className="mb-2 flex items-center gap-2 text-body-xs text-gray-500">
+                            <Calendar className="h-3 w-3" />
+                            {post.date}
+                            <Clock className="ml-2 h-3 w-3" />
+                            {post.readTime}
+                          </div>
+                          <h3 className="mb-2 text-body-md font-bold text-brand-navy-500">
+                            {post.title}
+                          </h3>
+                          <p className="text-body-xs text-gray-600">{post.excerpt}</p>
+                        </div>
+                      </motion.div>
+                    </Link>
+                  );
+                })}
               </motion.div>
             </div>
 
@@ -291,7 +301,7 @@ const Blog: React.FC = () => {
                   <p className="mb-3 text-body-xs text-gray-600">
                     Complete 30-page guide. Free download.
                   </p>
-                  <Button as="a" href="/contact" variant="primary" fullWidth className="text-body-xs">
+                  <Button as="a" href="/contact" variant="primary" fullWidth className="text-body-xs !text-white">
                     <Download className="mr-1 h-3 w-3" />
                     Download Free Guide
                   </Button>
@@ -302,15 +312,16 @@ const Blog: React.FC = () => {
                   <h3 className="mb-4 text-body-md font-bold text-brand-navy-500">Recent Posts</h3>
                   <div className="space-y-3">
                     {recentPosts.map((post) => (
-                      <div
+                      <Link
                         key={post.title}
-                        className="cursor-pointer border-b border-gray-100 pb-3 last:border-0 last:pb-0"
+                        to={`/blog/${post.title.toLowerCase().replace(/\s+/g, '-')}`}
+                        className="block border-b border-gray-100 pb-3 last:border-0 last:pb-0"
                       >
                         <div className="text-body-sm font-semibold text-brand-navy-500 transition-colors hover:text-brand-red-500">
                           {post.title}
                         </div>
                         <div className="text-body-xs text-gray-500">{post.date}</div>
-                      </div>
+                      </Link>
                     ))}
                   </div>
                 </div>

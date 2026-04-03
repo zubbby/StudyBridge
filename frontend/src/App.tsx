@@ -9,14 +9,15 @@ import { SiteConfigProvider } from '@/contexts/SiteConfigContext';
 
 // Code splitting - lazy load all pages
 const Home         = lazy(() => import('@/pages/Home'));
-const About        = lazy(() => import('@/pages/About'));
-const Services     = lazy(() => import('@/pages/Services'));
+const About        = lazy(() => import('@/pages/DynamicAbout'));
+const Services     = lazy(() => import('@/pages/DynamicServices'));
 const StudyInJapan = lazy(() => import('@/pages/StudyInJapan'));
 const Universities = lazy(() => import('@/pages/Universities'));
 const Scholarships = lazy(() => import('@/pages/Scholarships'));
-const Process      = lazy(() => import('@/pages/Process'));
+const Process      = lazy(() => import('@/pages/DynamicProcess'));
 const Testimonials = lazy(() => import('@/pages/Testimonials'));
 const Blog         = lazy(() => import('@/pages/Blog'));
+const BlogPost     = lazy(() => import('@/pages/BlogPost'));
 const Contact      = lazy(() => import('@/pages/Contact'));
 
 const queryClient = new QueryClient({
@@ -72,6 +73,7 @@ const App: React.FC = () => (
                 <Route path="/process"       element={<Process />} />
                 <Route path="/testimonials"  element={<Testimonials />} />
                 <Route path="/blog"          element={<Blog />} />
+                <Route path="/blog/:slug"    element={<BlogPost />} />
                 <Route path="/contact"       element={<Contact />} />
               </Routes>
             </Suspense>

@@ -2,14 +2,29 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { ArrowRight } from 'lucide-react';
-import { PROCESS_STEPS } from '@/data/process';
+import { useProcessSteps, SectionSkeleton } from '@/hooks/useDynamicContent';
 import { Button } from '@/components/ui/Button';
-
-// Show only first 4 steps on homepage - link to full process page
-const PREVIEW_STEPS = PROCESS_STEPS.slice(0, 4);
 
 export const ProcessPreview: React.FC = () => {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
+  const { data: steps, isLoading, isError } = useProcessSteps();
+
+  // Show only first 4 steps on homepage
+  const previewSteps = steps?.slice(0, 4) ?? [];
+
+  if (isLoading) {
+    return (
+      <section id="how-it-works" className="section-py bg-brand-navy-500 relative overflow-hidden" aria-labelledby="process-heading">
+        <div className="container-site relative z-10">
+          <SectionSkeleton />
+        </div>
+      </section>
+    );
+  }
+
+  if (isError || !steps?.length) {
+    return null;
+  }
 
   return (
     <section
@@ -53,7 +68,7 @@ export const ProcessPreview: React.FC = () => {
           role="list"
           aria-label="Process overview - first 4 steps"
         >
-          {PREVIEW_STEPS.map((step, index) => (
+          {previewSteps.map((step, index) => (
             <motion.div
               key={step.step}
               role="listitem"
@@ -70,23 +85,8 @@ export const ProcessPreview: React.FC = () => {
                 {step.step}
               </div>
 
-              {/* Connector line - hidden on last card */}
-              {index < PREVIEW_STEPS.length - 1 && (
-                <div
-                  className="absolute right-0 top-10 hidden h-0.5 w-6 bg-white/20 lg:block"
-                  aria-hidden="true"
-                  style={{ right: '-1.5rem' }}
-                />
-              )}
-
               <h3 className="mb-2 text-body-lg font-semibold text-white">{step.title}</h3>
               <p className="text-body-sm leading-relaxed text-white/65">{step.description}</p>
-
-              {step.duration && (
-                <p className="mt-3 text-label-md font-semibold uppercase tracking-widest text-brand-red-300">
-                  Timeline: {step.duration}
-                </p>
-              )}
             </motion.div>
           ))}
         </div>

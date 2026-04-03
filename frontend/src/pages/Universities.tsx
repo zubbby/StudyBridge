@@ -2,14 +2,6 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   MapPin,
-  Star,
-  Check,
-  ArrowRight,
-  GraduationCap,
-  Calendar,
-  Banknote,
-  Building,
-  School,
 } from 'lucide-react';
 import { SEOHead } from '@/components/common/SEOHead';
 import { Button } from '@/components/ui/Button';
@@ -228,16 +220,16 @@ const Universities: React.FC = () => {
                 </p>
 
                 <div className="mb-3">
-                  <label className="mb-1 block text-body-xs font-semibold text-gray-700">
+                  <label htmlFor="preferred-city" className="mb-1 block text-body-xs font-semibold text-gray-700">
                     Preferred city:
                   </label>
-                  <select className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-body-xs">
+                  <select id="preferred-city" className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-body-xs">
                     <option>No preference</option>
                     <option>Tokyo</option>
                   </select>
                 </div>
 
-                <Button as="a" href="/contact" variant="primary" fullWidth>
+                <Button as="a" href="/contact" variant="primary" fullWidth className="!text-white">
                   Get My School Match
                 </Button>
               </div>

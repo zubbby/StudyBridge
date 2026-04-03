@@ -17,6 +17,7 @@ import {
 import { SEOHead } from '@/components/common/SEOHead';
 import { Button } from '@/components/ui/Button';
 import { SITE_CONFIG } from '@/lib/constants';
+import { useHashScroll } from '@/hooks/useHashScroll';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -37,6 +38,8 @@ const HERO_BG_IMAGE =
   'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=80';
 
 const About: React.FC = () => {
+  useHashScroll(80);
+  
   return (
     <>
       <SEOHead
@@ -101,18 +104,18 @@ const About: React.FC = () => {
             className="grid grid-cols-2 gap-8 md:grid-cols-4"
           >
             {[
-              { num: '200+', label: 'Students Guided to Japan' },
-              { num: '100%', label: 'Japan-Exclusive Focus' },
-              { num: '2', label: 'Offices (Nigeria + Japan)' },
-              { num: 'CAC', label: 'Registered in Nigeria' },
+              { label: 'Proven Track Record', desc: 'Successfully guided numerous students to Japan' },
+              { label: 'Specialized Focus', desc: 'Deep expertise in Japanese education pathways' },
+              { label: 'Dual Presence', desc: 'Operations in both Nigeria and Japan' },
+              { label: 'Fully Registered', desc: 'Officially registered Nigerian company' },
             ].map((stat) => (
               <motion.div
                 key={stat.label}
                 variants={fadeUp}
                 className="text-center"
               >
-                <div className="text-display-sm font-bold text-brand-red-500">{stat.num}</div>
-                <div className="text-body-sm text-gray-600">{stat.label}</div>
+                <div className="text-body-sm font-semibold text-gray-600">{stat.label}</div>
+                <div className="text-label-xs text-gray-500 mt-1">{stat.desc}</div>
               </motion.div>
             ))}
           </motion.div>
@@ -133,7 +136,7 @@ const About: React.FC = () => {
                 Our Story
               </span>
               <h2 className="mb-4 text-display-sm font-bold text-brand-navy-500">
-                Why We Only Work With Japan
+                Japan-First, Globally Ready
               </h2>
               <p className="mb-4 text-body-md text-gray-600">
                 Study Bridge Consulting was founded with a singular mission: to be the most
@@ -146,10 +149,11 @@ const About: React.FC = () => {
               <p className="mb-6 text-body-md text-gray-600">
                 Our Japan office in Saitama Prefecture gives us direct access to schools,
                 institutions, and immigration insights that no Nigeria-only agency can replicate.
-                That presence is your advantage.
+                While Japan remains our sole focus today, our vision extends toward opening pathways
+                to other premier Asian education destinations in the future.
               </p>
               <div className="flex flex-wrap gap-3">
-                <Button as="a" href="/contact" variant="primary" rightIcon={<ArrowRight className="h-4 w-4" />}>
+                <Button as="a" href="/contact" variant="primary" rightIcon={<ArrowRight className="h-4 w-4" />} className="!text-white">
                   Book a Consultation
                 </Button>
                 <Button as="a" href="/process" variant="outline">
@@ -168,18 +172,19 @@ const About: React.FC = () => {
                 <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-red-500">
                   <Globe className="h-8 w-8" />
                 </div>
-                <h3 className="mb-3 text-body-xl font-bold">Japan-Only. Always.</h3>
+                <h3 className="mb-3 text-body-xl font-bold">Japan-First, Globally Ready</h3>
                 <p className="mb-6 text-body-md text-white/70">
-                  While other consultancies spread themselves across dozens of destinations, every
-                  ounce of our expertise, relationships, and energy is directed at one country. That
-                  depth of specialization is your competitive advantage in the application process.
+                  While other consultancies spread themselves across dozens of destinations, we have
+                  concentrated our expertise, relationships, and energy on Japan. That depth of
+                  specialization is your competitive advantage in the application process. Our vision
+                  extends toward expanding to other premier Asian education destinations in the future.
                 </p>
                 <div className="border-t border-white/20 pt-4">
                   <div className="text-label-sm uppercase tracking-wider text-white/50">
-                    CAC Registered Company
+                    Officially Registered in Nigeria
                   </div>
                   <div className="mt-1 text-body-sm font-semibold">
-                    CAC No. 8836399 · Nnewi, Anambra, Nigeria
+                    Corporate Affairs Commission · Nnewi, Anambra, Nigeria
                   </div>
                 </div>
               </div>
@@ -341,7 +346,7 @@ const About: React.FC = () => {
                 name: 'Agbodike Onyekachukwu Richard',
                 role: 'Chief Executive Officer',
                 desc: 'Authorized representative and lead consultant. Oversees all institutional partnerships, official correspondence, and strategic direction.',
-                badges: ['Japan Immigration Specialist', 'COE Expert', 'CAC Signatory'],
+                badges: ['Japan Immigration Specialist', 'COE Expert', 'Company Signatory'],
                 color: 'bg-brand-navy-500',
               },
               {
@@ -415,21 +420,20 @@ const About: React.FC = () => {
             viewport={{ once: true }}
             className="grid gap-6 md:grid-cols-3"
           >
-            {[
+            {[{
+                icon: MapPin,
+                title: 'Japan Office',
+                value: 'Satte City, Saitama Prefecture, Japan',
+              },
+              {
+                icon: MapPin,
+                title: 'Nigeria Office',
+                value: 'No. 5 Nwafor Uruagu, Nnewi, Anambra State, Nigeria',
+              },
               {
                 icon: Building,
                 title: 'Company Name',
                 value: 'STUDYBRIDGE CONSULTING LTD.',
-              },
-              {
-                icon: FileText,
-                title: 'CAC Registration',
-                value: 'CAC No. 8836399\nCorporate Affairs Commission, Nigeria',
-              },
-              {
-                icon: MapPin,
-                title: 'Registered Office',
-                value: 'No. 5 Nwafor Uruagu, Nnewi, Anambra State, Nigeria',
               },
             ].map((cred) => (
               <motion.div

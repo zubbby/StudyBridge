@@ -1,15 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import {
-  Award,
-  GraduationCap,
-  Wallet,
-  Globe,
   Check,
-  ArrowRight,
-  Landmark,
-  Medal,
-  Star,
 } from 'lucide-react';
 import { SEOHead } from '@/components/common/SEOHead';
 import { Button } from '@/components/ui/Button';
@@ -175,7 +167,7 @@ const Scholarships: React.FC = () => {
               </p>
             </div>
 
-            <Button as="a" href="/contact" variant="primary" className="mt-6">
+            <Button as="a" href="/contact" variant="primary" className="!text-white mt-6">
               Get MEXT Guidance
             </Button>
           </motion.div>
@@ -365,7 +357,7 @@ const Scholarships: React.FC = () => {
               During your consultation, we identify which scholarships you have the best chance of
               winning.
             </p>
-            <Button as="a" href="/contact" variant="primary" size="lg">
+            <Button as="a" href="/contact" variant="primary" size="lg" className="!text-white">
               Discuss Scholarships in My Consultation
             </Button>
           </motion.div>

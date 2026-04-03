@@ -39,16 +39,16 @@ const Process: React.FC = () => {
     {
       num: '1',
       title: 'Free Consultation',
-      duration: '30 minutes',
+      duration: '',
       desc: 'Book a free 30-minute call with our advisor. We assess your profile, answer every question, and map out your personalised Japan study pathway. No commitment, no pressure.',
-      details: ['Eligibility assessment', 'Program recommendations', 'Cost and timeline overview', 'No commitment required'],
+      details: ['Eligibility assessment', 'Program recommendations', 'No commitment required'],
       icon: Phone,
       done: true,
     },
     {
       num: '2',
       title: 'Enroll in N5 Preparation Program',
-      duration: '8-12 weeks',
+      duration: '',
       desc: 'Begin your 150-hour N5 Japanese language program immediately. Our structured curriculum runs online and can be combined with in-person sessions. Receive your certificate upon completion.',
       details: ['N5 classes begin immediately', 'Interview coaching starts', 'Study materials provided', '150-hour tracking begins'],
       icon: BookOpen,
@@ -57,7 +57,7 @@ const Process: React.FC = () => {
     {
       num: '3',
       title: 'Document Collection',
-      duration: '2-4 weeks',
+      duration: '',
       desc: 'We provide a precise document checklist and guide you through gathering every required document. No scrambling at the last minute.',
       details: ['International passport', 'WAEC or degree certificate', 'Sponsor bank statement', 'Language certificate from us'],
       icon: FileText,
@@ -66,7 +66,7 @@ const Process: React.FC = () => {
     {
       num: '4',
       title: 'School Application Submission',
-      duration: '4-8 weeks',
+      duration: '',
       desc: 'We submit your complete, verified application package to the Japanese language school. We manage all correspondence and confirm your acceptance.',
       details: ['Form completion by us', 'Document submission', 'School correspondence', 'Acceptance letter'],
       icon: Send,
@@ -75,7 +75,7 @@ const Process: React.FC = () => {
     {
       num: '5',
       title: 'Certificate of Eligibility (COE)',
-      duration: '4-8 weeks',
+      duration: '',
       desc: 'The school applies to Japanese Immigration for your COE. This is the most critical step. We monitor progress and resolve any queries that arise until you receive your COE.',
       details: ['School submits to immigration', 'Progress tracking', 'Query resolution', 'COE received and forwarded'],
       icon: ShieldCheck,
@@ -84,7 +84,7 @@ const Process: React.FC = () => {
     {
       num: '6',
       title: 'Student Visa Application',
-      duration: '1-2 weeks',
+      duration: '',
       desc: 'With your COE in hand, we guide your student visa application at the Japanese Embassy in Abuja or Consulate in Lagos. Full document review before your visit.',
       details: ['Embassy appointment prep', 'Visa form preparation', 'Document final review', 'Visa collection'],
       icon: CreditCard,
@@ -93,7 +93,7 @@ const Process: React.FC = () => {
     {
       num: '7',
       title: 'Accommodation & Arrival Preparation',
-      duration: '2-3 weeks',
+      duration: '',
       desc: 'We help you secure accommodation in Japan before your departure and provide a comprehensive arrival guide so you land with full confidence.',
       details: ['Accommodation options', 'Pre-departure briefing', 'Japan arrival guide', 'Emergency contacts provided'],
       icon: Home,
@@ -102,20 +102,13 @@ const Process: React.FC = () => {
     {
       num: '8',
       title: 'Departure & Life in Japan Begins',
-      duration: 'Your new life begins',
+      duration: '',
       desc: 'You depart for Japan fully prepared. Our support continues post-arrival - check-ins, community connections, and guidance as you settle into your new home.',
       details: ['Flight guidance and tips', 'Airport walkthrough', 'Post-arrival check-in', 'Ongoing community'],
       icon: Plane,
       done: false,
       highlight: true,
     },
-  ];
-
-  const timeline = [
-    { weeks: '8-12', label: 'Weeks N5 Prep', color: 'text-brand-red-400' },
-    { weeks: '4-8', label: 'Weeks Application', color: 'text-brand-gold-400' },
-    { weeks: '4-8', label: 'Weeks COE', color: 'text-green-400' },
-    { weeks: '5-7', label: 'Months Total', color: 'text-white' },
   ];
 
   return (
@@ -177,17 +170,12 @@ const Process: React.FC = () => {
           <div className="grid gap-12 lg:grid-cols-2">
             {/* Left Column */}
             <motion.div variants={container} initial="hidden" whileInView="show" viewport={{ once: true }}>
-              {steps.slice(0, 4).map((step, idx) => (
+              {steps.slice(0, 4).map((step) => (
                 <motion.div
                   key={step.num}
                   variants={fadeUp}
                   className="relative mb-8 flex gap-5 last:mb-0"
                 >
-                  {/* Connector Line */}
-                  {idx < 3 && (
-                    <div className="absolute left-5 top-14 h-[calc(100%-20px)] w-0.5 bg-gray-200" />
-                  )}
-
                   {/* Step Number */}
                   <div
                     className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full text-sm font-bold text-white ${
@@ -199,18 +187,9 @@ const Process: React.FC = () => {
 
                   {/* Content */}
                   <div className="flex-1">
-                    <h3 className="mb-1 text-body-md font-bold text-brand-navy-500">
+                    <h3 className="mb-2 text-body-md font-bold text-brand-navy-500">
                       {step.title}
                     </h3>
-                    <span
-                      className={`mb-2 inline-block rounded-full px-2 py-0.5 text-label-xs font-semibold ${
-                        step.highlight
-                          ? 'bg-green-100 text-green-600'
-                          : 'bg-brand-red-100 text-brand-red-500'
-                      }`}
-                    >
-                      {step.duration}
-                    </span>
                     <p className="mb-3 text-body-sm text-gray-600">{step.desc}</p>
                     <div className="grid grid-cols-2 gap-1">
                       {step.details.map((detail) => (
@@ -227,17 +206,12 @@ const Process: React.FC = () => {
 
             {/* Right Column */}
             <motion.div variants={container} initial="hidden" whileInView="show" viewport={{ once: true }}>
-              {steps.slice(4).map((step, idx) => (
+              {steps.slice(4).map((step) => (
                 <motion.div
                   key={step.num}
                   variants={fadeUp}
                   className="relative mb-8 flex gap-5 last:mb-0"
                 >
-                  {/* Connector Line */}
-                  {idx < 3 && (
-                    <div className="absolute left-5 top-14 h-[calc(100%-20px)] w-0.5 bg-gray-200" />
-                  )}
-
                   {/* Step Number */}
                   <div
                     className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full text-sm font-bold text-white ${
@@ -259,18 +233,9 @@ const Process: React.FC = () => {
 
                   {/* Content */}
                   <div className="flex-1">
-                    <h3 className="mb-1 text-body-md font-bold text-brand-navy-500">
+                    <h3 className="mb-2 text-body-md font-bold text-brand-navy-500">
                       {step.title}
                     </h3>
-                    <span
-                      className={`mb-2 inline-block rounded-full px-2 py-0.5 text-label-xs font-semibold ${
-                        step.highlight
-                          ? 'bg-green-100 text-green-600'
-                          : 'bg-brand-red-100 text-brand-red-500'
-                      }`}
-                    >
-                      {step.duration}
-                    </span>
                     <p className="mb-3 text-body-sm text-gray-600">{step.desc}</p>
                     <div className="grid grid-cols-2 gap-1">
                       {step.details.map((detail) => (
@@ -286,33 +251,17 @@ const Process: React.FC = () => {
             </motion.div>
           </div>
 
-          {/* Timeline Summary */}
+          {/* CTA */}
           <motion.div
             initial={{ opacity: 0, y: 32 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="mt-16 rounded-3xl bg-brand-navy-500 p-8"
+            className="mt-16 text-center"
           >
-            <h3 className="mb-6 text-center text-body-lg font-bold text-white">
-              Total Timeline to Japan
-            </h3>
-            <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-              {timeline.map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-xl bg-white/10 p-4 text-center"
-                >
-                  <div className={`text-display-sm font-bold ${item.color}`}>{item.weeks}</div>
-                  <div className="text-body-xs text-white/60">{item.label}</div>
-                </div>
-              ))}
-            </div>
-            <div className="mt-6 text-center">
-              <Button as="a" href="/contact" variant="primary" size="lg">
-                Start My 5-Month Journey
-              </Button>
-            </div>
+            <Button as="a" href="/contact" variant="primary" size="lg" className="!text-white">
+              Start Your Journey
+            </Button>
           </motion.div>
         </div>
       </section>

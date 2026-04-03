@@ -17,6 +17,7 @@ import {
 import { SEOHead } from '@/components/common/SEOHead';
 import { Button } from '@/components/ui/Button';
 import { SITE_CONFIG } from '@/lib/constants';
+import { useHashScroll } from '@/hooks/useHashScroll';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -37,6 +38,8 @@ const HERO_BG_IMAGE =
   'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1920&q=80';
 
 const Services: React.FC = () => {
+  useHashScroll(80);
+  
   return (
     <>
       <SEOHead
@@ -91,10 +94,11 @@ const Services: React.FC = () => {
       </section>
 
       {/* Main Services */}
-      <section className="section-py bg-brand-cream">
+      <section id="services" className="section-py bg-brand-cream">
         <div className="container-site">
           {/* Featured Service - N5 Language */}
           <motion.div
+            id="language"
             initial={{ opacity: 0, y: 32 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -163,7 +167,7 @@ const Services: React.FC = () => {
                 <div className="mt-6 rounded-xl bg-brand-navy-500 py-3 text-center text-body-sm font-semibold text-white">
                   Total: 150 Hours Certificate Issued
                 </div>
-                <Button as="a" href="/contact" variant="primary" fullWidth className="mt-4">
+                <Button as="a" href="/contact" variant="primary" fullWidth className="!text-white mt-4">
                   Start Learning
                 </Button>
               </div>
@@ -180,6 +184,7 @@ const Services: React.FC = () => {
           >
             {/* Language School Application */}
             <motion.div
+              id="applications"
               variants={fadeUp}
               className="rounded-2xl border border-gray-200 bg-white p-6 shadow-card transition-all hover:border-brand-navy-500"
             >
@@ -215,6 +220,7 @@ const Services: React.FC = () => {
 
             {/* Interview Preparation */}
             <motion.div
+              id="interview"
               variants={fadeUp}
               className="rounded-2xl border border-gray-200 bg-white p-6 shadow-card transition-all hover:border-brand-gold-500"
             >
@@ -250,6 +256,7 @@ const Services: React.FC = () => {
 
             {/* COE */}
             <motion.div
+              id="coe"
               variants={fadeUp}
               className="rounded-2xl border border-gray-200 bg-white p-6 shadow-card transition-all hover:border-brand-red-500"
             >
@@ -285,6 +292,7 @@ const Services: React.FC = () => {
 
             {/* Visa Application Support */}
             <motion.div
+              id="visa"
               variants={fadeUp}
               className="rounded-2xl border border-gray-200 bg-white p-6 shadow-card transition-all hover:border-brand-navy-500"
             >
@@ -321,6 +329,7 @@ const Services: React.FC = () => {
 
           {/* Accommodation Service */}
           <motion.div
+            id="accommodation"
             initial={{ opacity: 0, y: 32 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -379,7 +388,7 @@ const Services: React.FC = () => {
                       </div>
                     ))}
                   </div>
-                  <Button as="a" href="/contact" variant="secondary" fullWidth>
+                  <Button as="a" href="/contact" variant="secondary" fullWidth className="!text-white">
                     Find My Accommodation
                   </Button>
                 </div>
@@ -406,7 +415,7 @@ const Services: React.FC = () => {
               Book a free 30-minute consultation. We will assess your profile and recommend the
               exact services your situation requires.
             </p>
-            <Button as="a" href="/contact" variant="primary" size="lg">
+            <Button as="a" href="/contact" variant="primary" size="lg" className="!text-white">
               Book Free Consultation
             </Button>
           </motion.div>

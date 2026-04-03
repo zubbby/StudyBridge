@@ -2,9 +2,10 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { motion, useReducedMotion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
-import { WHATSAPP_URL, INTAKE_INFO } from '@/lib/constants';
+import { WHATSAPP_URL } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 import useEmblaCarousel from 'embla-carousel-react';
+import { useHeroSlides, useSiteConfig } from '@/hooks/useDynamicContent';
 
 // ------------------------------------
 // IMAGE SOURCES
@@ -16,34 +17,14 @@ import useEmblaCarousel from 'embla-carousel-react';
 // ------------------------------------
 
 // ------------------------------------
-// SLIDE DATA
-// ------------------------------------
-const SLIDES = [
-  {
-    id: 1,
-    image: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1920&q=80',
-    headline: 'Your Journey to Study Abroad Starts Here',
-    subline: 'We provide comprehensive support for students seeking international education opportunities. From language preparation to visa guidance, we are with you every step.',
-  },
-  {
-    id: 2,
-    image: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1920&q=80',
-    headline: 'Expert Language School Applications',
-    subline: 'Our team handles the entire application process, ensuring your documents meet all requirements for international language programs.',
-  },
-  {
-    id: 3,
-    image: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1920&q=80',
-    headline: 'Visa & Documentation Support',
-    subline: 'Navigate complex visa requirements with expert guidance. We help you prepare all necessary documentation for a smooth application process.',
-  },
-] as const;
-
-// ------------------------------------
 // Hero Component
 // ------------------------------------
 export const Hero: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
+  const { data: slides } = useHeroSlides();
+  const { data: siteConfig } = useSiteConfig();
+  const intakeInfo = (siteConfig as Record<string, unknown> | undefined)?.intake_info as { next_intake?: string; application_deadline?: string } | undefined;
+
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: true,
     align: 'start',
@@ -91,6 +72,8 @@ export const Hero: React.FC = () => {
     },
   };
 
+  const currentSlide = slides?.[selectedIndex];
+
   return (
     <section
       id="hero"
@@ -101,7 +84,7 @@ export const Hero: React.FC = () => {
       {/* Carousel Background */}
       <div className="absolute inset-0 z-0" ref={emblaRef}>
         <div className="flex h-full w-full">
-          {SLIDES.map((slide) => (
+          {slides?.map((slide: { id: string; image: string }) => (
             <div key={slide.id} className="relative h-full min-w-0 flex-[0_0_100%]">
               <img
                 src={slide.image}
@@ -152,10 +135,10 @@ export const Hero: React.FC = () => {
                   aria-hidden="true"
                 />
                 <span className="text-label-md font-semibold uppercase tracking-widest text-brand-red-300">
-                  Next Intake: {INTAKE_INFO.nextIntake}
+                  Next Intake: {intakeInfo?.next_intake || 'Contact Us'}
                 </span>
                 <span className="text-body-xs text-white/60">
-                  - Applications Open Now
+                  - {intakeInfo?.application_deadline ? `Applications due by ${intakeInfo.application_deadline}` : 'Applications Open Now'}
                 </span>
               </div>
             </motion.div>
@@ -166,7 +149,7 @@ export const Hero: React.FC = () => {
               transition={{ duration: 0.7 }}
               className="text-balance text-display-lg font-bold leading-tight text-white md:text-display-xl"
             >
-              {SLIDES[selectedIndex].headline}
+              {currentSlide?.headline || 'Your Journey to Study Abroad Starts Here'}
             </motion.h1>
 
             {/* Sub-headline */}
@@ -175,7 +158,7 @@ export const Hero: React.FC = () => {
               transition={{ duration: 0.7 }}
               className="mt-6 max-w-2xl text-body-xl leading-relaxed text-white/80"
             >
-              {SLIDES[selectedIndex].subline}
+              {currentSlide?.subline || 'We provide comprehensive support for your international education journey.'}
             </motion.p>
 
             {/* CTA Group */}
@@ -186,14 +169,14 @@ export const Hero: React.FC = () => {
             >
               <Button
                 as="a"
-                href="/contact"
+                href={currentSlide?.cta_link || '/contact'}
                 variant="primary"
                 size="xl"
                 rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
-                aria-label="Book your free consultation"
-                className="bg-brand-red-500 text-white hover:bg-brand-red-600"
+                aria-label={currentSlide?.cta_text || 'Book your free consultation'}
+                className="!text-white bg-brand-red-500 hover:bg-brand-red-600"
               >
-                Book Free Consultation
+                {currentSlide?.cta_text || 'Book Free Consultation'}
               </Button>
 
               <Button
@@ -221,7 +204,7 @@ export const Hero: React.FC = () => {
               transition={{ duration: 0.7 }}
               className="mt-5 text-body-sm text-white/50"
             >
-              Free 30-minute call. No commitment. No pressure.
+              Free consultation. No commitment. No pressure.
             </motion.p>
           </motion.div>
         </AnimatePresence>
@@ -239,7 +222,7 @@ export const Hero: React.FC = () => {
 
           {/* Dots */}
           <div className="flex items-center gap-2">
-            {SLIDES.map((_, index) => (
+            {slides?.map((_slide: unknown, index: number) => (
               <button
                 key={index}
                 type="button"

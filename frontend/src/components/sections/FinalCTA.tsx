@@ -69,6 +69,7 @@ export const FinalCTA: React.FC = () => {
               variant="primary"
               size="xl"
               rightIcon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
+              className="!text-white"
               aria-label="Book your free Japan study abroad consultation"
             >
               Book Free Consultation
