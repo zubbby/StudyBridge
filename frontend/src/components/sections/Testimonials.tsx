@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import useEmblaCarousel from 'embla-carousel-react';
 import { Star, ChevronLeft, ChevronRight, Quote } from 'lucide-react';
+import { useTestimonials, LoadingSpinner } from '@/hooks/useDynamicContent';
 import { cn } from '@/lib/utils';
 
 // Static Testimonials Data
@@ -60,7 +61,8 @@ const StarRating: React.FC<{ rating: number }> = ({ rating }) => (
 
 export const TestimonialsSection: React.FC = () => {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
-
+  const { data: testimonials, isLoading } = useTestimonials();
+  
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: true,
     align: 'start',
@@ -78,6 +80,25 @@ export const TestimonialsSection: React.FC = () => {
       emblaApi.scrollNext();
     }
   }, [emblaApi]);
+
+  const testimonialData = testimonials || [];
+
+  if (isLoading) {
+    return (
+      <section id="testimonials" className="section-py bg-white">
+        <div className="container-site">
+          <div className="flex flex-col items-center justify-center py-20">
+            <LoadingSpinner size="lg" />
+            <p className="mt-4 text-gray-600">Loading testimonials...</p>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  if (testimonialData.length === 0) {
+    return null;
+  };
 
   return (
     <section
@@ -139,12 +160,12 @@ export const TestimonialsSection: React.FC = () => {
         >
           <div ref={emblaRef} className="overflow-hidden" aria-live="polite" aria-atomic="false">
             <div className="flex gap-6">
-              {TESTIMONIALS.map((testimonial, index) => (
+              {testimonialData.map((testimonial, index) => (
                 <article
                   key={testimonial.id}
                   className="min-w-0 flex-shrink-0 basis-full md:basis-1/2 lg:basis-1/3"
                   aria-roledescription="slide"
-                  aria-label={`Slide ${index + 1} of ${TESTIMONIALS.length}: ${testimonial.name}`}
+                  aria-label={`Slide ${index + 1} of ${testimonialData.length}: ${testimonial.name}`}
                 >
                   <div className="card-base h-full flex flex-col gap-4 border border-gray-100">
                     {/* Quote mark */}
