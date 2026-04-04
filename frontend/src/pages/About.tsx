@@ -8,9 +8,7 @@ import {
   Banknote,
   Shield,
   Globe,
-  MapPin,
   FileText,
-  Building,
   ArrowRight,
   GraduationCap,
 } from 'lucide-react';
@@ -71,8 +69,8 @@ const About: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="About Us - Nigeria's Japan Study Specialists"
-        description="Study Bridge Consulting is Nigeria's only Japan-exclusive study abroad consultancy. Learn about our story, mission, and the team behind your Japan journey."
+        title="About Us - Premier Study Abroad Consultancy"
+        description="Study Bridge Consulting provides comprehensive study abroad support. Learn about our story, mission, and the team behind your international education journey."
         canonical={`${SITE_CONFIG.url}/about`}
       />
 
@@ -168,17 +166,17 @@ const About: React.FC = () => {
               </h2>
               <p className="mb-4 text-body-md text-gray-600">
                 Study Bridge Consulting was founded with a singular mission: to be the most
-                trusted bridge between Nigerian students and Japanese education. Our CEO,{' '}
+                trusted bridge between Nigerian students and quality education abroad. Our CEO,{' '}
                 <strong className="text-brand-navy-500">Agbodike Onyekachukwu Richard</strong>,
                 identified a critical gap — students were relying on generalist agencies that
-                lacked the deep Japan-specific knowledge needed to navigate COE applications,
+                lacked the deep knowledge needed to navigate COE applications,
                 immigration requirements, and school standards.
               </p>
               <p className="mb-6 text-body-md text-gray-600">
-                Our Japan office in Saitama Prefecture gives us direct access to schools,
+                Our Japan office gives us direct access to schools,
                 institutions, and immigration insights that no Nigeria-only agency can replicate.
-                While Japan remains our sole focus today, our vision extends toward opening pathways
-                to other premier Asian education destinations in the future.
+                We maintain a strong focus on Japan while building expertise that serves
+                students pursuing education across diverse international destinations.
               </p>
               <div className="flex flex-wrap gap-3">
                 <Button as="a" href="/contact" variant="primary" rightIcon={<ArrowRight className="h-4 w-4" />} className="!text-white">
@@ -200,12 +198,11 @@ const About: React.FC = () => {
                 <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-red-500">
                   <Globe className="h-8 w-8" />
                 </div>
-                <h3 className="mb-3 text-body-xl font-bold">Japan-First, Globally Ready</h3>
+                <h3 className="mb-3 text-body-xl font-bold">Global Reach, Personal Touch</h3>
                 <p className="mb-6 text-body-md text-white/70">
-                  While other consultancies spread themselves across dozens of destinations, we have
-                  concentrated our expertise, relationships, and energy on Japan. That depth of
-                  specialization is your competitive advantage in the application process. Our vision
-                  extends toward expanding to other premier Asian education destinations in the future.
+                  We have concentrated our expertise, relationships, and energy on creating
+                  exceptional pathways to quality education. That depth of specialization
+                  is your competitive advantage in the application process.
                 </p>
                 <div className="border-t border-white/20 pt-4">
                   <div className="text-label-sm uppercase tracking-wider text-white/50">
@@ -259,7 +256,7 @@ const About: React.FC = () => {
               {
                 icon: Trophy,
                 title: 'Excellence Under Pressure',
-                desc: 'When immigration queries arise or documents hit issues, we do not retreat. We resolve. That commitment sets us apart.',
+                desc: 'When challenges arise or obstacles appear, we rise to meet them. Our resilience and determination turn setbacks into stepping stones for your success.',
                 color: 'bg-brand-gold-100 text-brand-gold-600',
               },
             ].map((value) => (
@@ -302,7 +299,7 @@ const About: React.FC = () => {
               {
                 icon: GraduationCap,
                 title: 'World-Class Education Quality',
-                desc: 'Japan consistently ranks among the world\'s top education systems. Japanese language schools maintain rigorous academic standards that prepare students for university pathways.',
+                desc: 'Japan consistently ranks among the world\'s top education systems. Japanese language schools maintain rigorous academic standards that prepare students for Academic and career pathways pathways.',
               },
               {
                 icon: Briefcase,
@@ -321,8 +318,8 @@ const About: React.FC = () => {
               },
               {
                 icon: Banknote,
-                title: 'Generous Scholarship Options',
-                desc: 'MEXT government scholarships, private university grants, and school-level bursaries make Japan more affordable than many perceive.',
+                title: 'Opportunity of Getting Full-Time Job',
+                desc: 'Strong industry links, internship pathways, and post-study work options make securing full-time employment an achievable next step for committed students.',
               },
               {
                 icon: FileText,
@@ -357,7 +354,7 @@ const About: React.FC = () => {
               The People Behind Your Journey
             </h2>
             <p className="mx-auto max-w-xl text-body-md text-gray-600">
-              A dedicated team with on-the-ground Japan experience and deep immigration knowledge.
+              A dedicated team with on-the-ground experience and deep immigration knowledge.
             </p>
           </div>
 
@@ -394,59 +391,6 @@ const About: React.FC = () => {
                     </span>
                   ))}
                 </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Credentials */}
-      <section id="credentials" className="section-py bg-brand-navy-500">
-        <div className="container-site text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className="mb-3 text-display-sm font-bold text-white">Our Official Credentials</h2>
-            <p className="mx-auto mb-10 max-w-xl text-body-md text-white/60">
-              Full transparency on our legal registration and contact details. We are a
-              verifiable, accountable company.
-            </p>
-          </motion.div>
-
-          <motion.div
-            variants={container}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-            className="grid gap-6 md:grid-cols-3"
-          >
-            {[{
-                icon: MapPin,
-                title: 'Japan Office',
-                value: 'Satte City, Saitama Prefecture, Japan',
-              },
-              {
-                icon: MapPin,
-                title: 'Nigeria Office',
-                value: 'No. 5 Nwafor Uruagu, Nnewi, Anambra State, Nigeria',
-              },
-              {
-                icon: Building,
-                title: 'Company Name',
-                value: 'STUDYBRIDGE CONSULTING LTD.',
-              },
-            ].map((cred) => (
-              <motion.div
-                key={cred.title}
-                variants={fadeUp}
-                className="rounded-2xl border border-white/10 bg-white/5 p-6"
-              >
-                <cred.icon className="mx-auto mb-3 h-8 w-8 text-brand-red-400" />
-                <h3 className="mb-2 text-body-md font-bold text-white">{cred.title}</h3>
-                <p className="whitespace-pre-line text-body-sm text-white/70">{cred.value}</p>
               </motion.div>
             ))}
           </motion.div>

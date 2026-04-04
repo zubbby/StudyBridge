@@ -16,6 +16,7 @@ const Universities = lazy(() => import('@/pages/Universities'));
 const Scholarships = lazy(() => import('@/pages/Scholarships'));
 const Process      = lazy(() => import('@/pages/Process'));
 const Testimonials = lazy(() => import('@/pages/Testimonials'));
+const Gallery      = lazy(() => import('@/pages/Gallery'));
 const Blog         = lazy(() => import('@/pages/Blog'));
 const BlogPost     = lazy(() => import('@/pages/BlogPost'));
 const Contact      = lazy(() => import('@/pages/Contact'));
@@ -72,6 +73,7 @@ const App: React.FC = () => (
                 <Route path="/scholarships"  element={<Scholarships />} />
                 <Route path="/process"       element={<Process />} />
                 <Route path="/testimonials"  element={<Testimonials />} />
+                <Route path="/gallery"        element={<Gallery />} />
                 <Route path="/blog"          element={<Blog />} />
                 <Route path="/blog/:slug"    element={<BlogPost />} />
                 <Route path="/contact"       element={<Contact />} />

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Hero } from '@/components/sections/Hero';
 import { ServicesSection } from '@/components/sections/Services';
-import { ProcessPreview } from '@/components/sections/Process';
+import { GallerySection } from '@/components/sections/GallerySection';
 import { TestimonialsSection } from '@/components/sections/Testimonials';
 import { SEOHead } from '@/components/common/SEOHead';
 import { FinalCTA } from '@/components/sections/FinalCTA';
@@ -38,7 +38,7 @@ const Home: React.FC = () => (
 
     <Hero />
     <ServicesSection />
-    <ProcessPreview />
+    <GallerySection />
     <TestimonialsSection />
     <FinalCTA />
   </>

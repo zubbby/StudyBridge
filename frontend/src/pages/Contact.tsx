@@ -1,9 +1,9 @@
 import React from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { motion } from 'framer-motion';
-import { Send, Phone, Mail, MessageCircle } from 'lucide-react';
+import { Send, Phone, Mail, MessageCircle, MapPin } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { SEOHead } from '@/components/common/SEOHead';
 import { Button } from '@/components/ui/Button';
@@ -11,6 +11,7 @@ import { Accordion } from '@/components/ui/Accordion';
 import { SITE_CONFIG, WHATSAPP_URL } from '@/lib/constants';
 import { FAQS } from '@/data/faqs';
 import { cn } from '@/lib/utils';
+import { emailService, type ContactFormEmailData } from '@/lib/emailService';
 
 // ------------------------------------
 // Zod schema for contact form validation
@@ -27,18 +28,34 @@ const contactSchema = z.object({
     .string()
     .min(10, 'Please enter a valid phone number')
     .max(20, 'Phone number is too long'),
+  age: z
+    .string()
+    .min(1, 'Please enter your age')
+    .refine((val) => {
+      const num = parseInt(val, 10);
+      return !isNaN(num) && num >= 16 && num <= 100;
+    }, 'Age must be between 16 and 100'),
+  sex: z
+    .string()
+    .min(1, 'Please select your sex'),
   country: z
     .string()
     .min(2, 'Please select your country'),
+  countryOther: z.string().optional(),
   educationLevel: z
     .string()
     .min(1, 'Please select your education level'),
+  educationLevelOther: z.string().optional(),
   programInterest: z
     .string()
     .min(1, 'Please select a program'),
+  programInterestOther: z.string().optional(),
   intakeYear: z
     .string()
     .min(1, 'Please select your target intake'),
+  afterStudyPlans: z
+    .string()
+    .min(1, 'Please tell us what you want to do after your studies'),
   message: z
     .string()
     .min(20, 'Please tell us a bit more - at least 20 characters')
@@ -98,6 +115,7 @@ const Contact: React.FC = () => {
     register,
     handleSubmit,
     reset,
+    control,
     formState: { errors, isSubmitting, isSubmitSuccessful },
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
@@ -106,15 +124,27 @@ const Contact: React.FC = () => {
     },
   });
 
+  // Watch form values for conditional rendering
+  const country = useWatch({ control, name: 'country' });
+  const educationLevel = useWatch({ control, name: 'educationLevel' });
+  const programInterest = useWatch({ control, name: 'programInterest' });
+
   const onSubmit = async (data: ContactFormData) => {
     try {
-      // TODO: Replace this with real API call to Django backend
-      // POST /api/contacts/ with CSRF token
-      await new Promise((resolve) => setTimeout(resolve, 1500)); // Simulated delay
-      console.warn('Form data (dev only):', data);
-      toast.success('Message sent! We will get back to you within 24 hours.');
+      // Send emails using the email service
+      const result = await emailService.sendContactFormEmails(data as ContactFormEmailData);
+      
+      if (result.adminSent && result.userSent) {
+        toast.success('Message sent! Check your email for confirmation. We will get back to you within 24 hours.');
+      } else if (result.adminSent) {
+        toast.success('Message sent! We will get back to you within 24 hours.');
+      } else {
+        toast.error('Email sending failed. Please try WhatsApp or call us directly.');
+      }
+      
       reset();
-    } catch {
+    } catch (error) {
+      console.error('Form submission error:', error);
       toast.error('Something went wrong. Please try WhatsApp or call us directly.');
     }
   };
@@ -252,6 +282,37 @@ const Contact: React.FC = () => {
                         />
                       </Field>
 
+                      {/* Age */}
+                      <Field id="age" label="Age" required error={errors.age?.message}>
+                        <input
+                          id="age"
+                          type="number"
+                          min="16"
+                          max="100"
+                          placeholder="e.g. 22"
+                          className={inputClass(!!errors.age)}
+                          aria-describedby={errors.age ? 'age-error' : undefined}
+                          aria-invalid={!!errors.age}
+                          {...register('age')}
+                        />
+                      </Field>
+
+                      {/* Sex */}
+                      <Field id="sex" label="Sex" required error={errors.sex?.message}>
+                        <select
+                          id="sex"
+                          className={inputClass(!!errors.sex)}
+                          aria-describedby={errors.sex ? 'sex-error' : undefined}
+                          aria-invalid={!!errors.sex}
+                          {...register('sex')}
+                        >
+                          <option value="">Select sex</option>
+                          <option value="Male">Male</option>
+                          <option value="Female">Female</option>
+                          <option value="Prefer not to say">Prefer not to say</option>
+                        </select>
+                      </Field>
+
                       {/* Country */}
                       <Field id="country" label="Country of Residence" required error={errors.country?.message}>
                         <select
@@ -269,6 +330,21 @@ const Contact: React.FC = () => {
                           <option value="Other">Other</option>
                         </select>
                       </Field>
+
+                      {/* Country Other (conditional) */}
+                      {country === 'Other' && (
+                        <Field id="countryOther" label="Please specify your country" required error={errors.countryOther?.message}>
+                          <input
+                            id="countryOther"
+                            type="text"
+                            placeholder="Enter your country"
+                            className={inputClass(!!errors.countryOther)}
+                            aria-describedby={errors.countryOther ? 'countryOther-error' : undefined}
+                            aria-invalid={!!errors.countryOther}
+                            {...register('countryOther')}
+                          />
+                        </Field>
+                      )}
 
                       {/* Education level */}
                       <Field
@@ -294,6 +370,21 @@ const Contact: React.FC = () => {
                         </select>
                       </Field>
 
+                      {/* Education Level Other (conditional) */}
+                      {educationLevel === 'Other' && (
+                        <Field id="educationLevelOther" label="Please specify your education level" required error={errors.educationLevelOther?.message}>
+                          <input
+                            id="educationLevelOther"
+                            type="text"
+                            placeholder="Enter your education level"
+                            className={inputClass(!!errors.educationLevelOther)}
+                            aria-describedby={errors.educationLevelOther ? 'educationLevelOther-error' : undefined}
+                            aria-invalid={!!errors.educationLevelOther}
+                            {...register('educationLevelOther')}
+                          />
+                        </Field>
+                      )}
+
                       {/* Program interest */}
                       <Field
                         id="programInterest"
@@ -314,8 +405,24 @@ const Contact: React.FC = () => {
                           <option value="University (Postgraduate)">University - Postgraduate</option>
                           <option value="Vocational College">Vocational College</option>
                           <option value="Not Sure">I am not sure yet</option>
+                          <option value="Other">Other</option>
                         </select>
                       </Field>
+
+                      {/* Program Interest Other (conditional) */}
+                      {programInterest === 'Other' && (
+                        <Field id="programInterestOther" label="Please specify your program interest" required error={errors.programInterestOther?.message}>
+                          <input
+                            id="programInterestOther"
+                            type="text"
+                            placeholder="Enter your program interest"
+                            className={inputClass(!!errors.programInterestOther)}
+                            aria-describedby={errors.programInterestOther ? 'programInterestOther-error' : undefined}
+                            aria-invalid={!!errors.programInterestOther}
+                            {...register('programInterestOther')}
+                          />
+                        </Field>
+                      )}
 
                       {/* Target intake */}
                       <Field
@@ -332,10 +439,32 @@ const Contact: React.FC = () => {
                           {...register('intakeYear')}
                         >
                           <option value="">Select intake</option>
-                          <option value="Next Intake">Next Intake</option>
+                          <option value="April 2026">April 2026</option>
+                          <option value="July 2026">July 2026</option>
+                          <option value="October 2026">October 2026</option>
                           <option value="Not Sure">Not sure yet</option>
                         </select>
                       </Field>
+
+                      {/* After Study Plans */}
+                      <div className="sm:col-span-2">
+                        <Field
+                          id="afterStudyPlans"
+                          label="What do you want to do after your studies?"
+                          required
+                          error={errors.afterStudyPlans?.message}
+                        >
+                          <textarea
+                            id="afterStudyPlans"
+                            rows={3}
+                            placeholder="Tell us about your career goals, further education plans, or any other aspirations you have after completing your studies..."
+                            className={cn(inputClass(!!errors.afterStudyPlans), 'resize-none')}
+                            aria-describedby={errors.afterStudyPlans ? 'afterStudyPlans-error' : undefined}
+                            aria-invalid={!!errors.afterStudyPlans}
+                            {...register('afterStudyPlans')}
+                          />
+                        </Field>
+                      </div>
 
                       {/* Message */}
                       <div className="sm:col-span-2">
@@ -489,11 +618,14 @@ const Contact: React.FC = () => {
 
               {/* Office locations */}
               <div className="rounded-2xl bg-white p-6 shadow-card">
-                <h3 className="mb-4 text-body-lg font-bold text-brand-navy-500">Our Offices</h3>
+                <div className="mb-4 flex items-center gap-2">
+                  <MapPin className="h-5 w-5 text-brand-navy-500" />
+                  <h3 className="text-body-lg font-bold text-brand-navy-500">Our Offices</h3>
+                </div>
                 <div className="space-y-4">
                   {[
-                    { location: 'Japan Office',   address: SITE_CONFIG.address.japan,   flag: '��' },
-                    { location: 'Nigeria Office', address: SITE_CONFIG.address.nigeria, flag: '��' },
+                    { location: 'Japan Office', address: SITE_CONFIG.address.japan, flag: '🇯🇵' },
+                    { location: 'Nigeria Office', address: SITE_CONFIG.address.nigeria, flag: '🇳🇬' },
                   ].map(({ location, address, flag }) => (
                     <div key={location} className="flex items-start gap-3">
                       <span className="text-xl" aria-hidden="true">{flag}</span>

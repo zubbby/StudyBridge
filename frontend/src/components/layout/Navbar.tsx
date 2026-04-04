@@ -16,6 +16,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Process', href: '/process' },
   { label: 'About', href: '/about' },
   { label: 'Testimonials', href: '/testimonials' },
+  { label: 'Gallery', href: '/gallery' },
   { label: 'Contact', href: '/contact' },
 ];
 

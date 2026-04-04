@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import {
   Phone,
   BookOpen,
+  Mic,
   FileText,
   Send,
   ShieldCheck,
@@ -56,7 +57,16 @@ const Process: React.FC = () => {
     },
     {
       num: '3',
-      title: 'Document Collection',
+      title: 'Interview with the School',
+      duration: '',
+      desc: 'We conduct a comprehensive interview to understand your goals, assess your readiness, and provide personalized guidance for your study abroad journey. This helps us tailor our support to your specific needs.',
+      details: ['One-on-one consultation session', 'Goal assessment and planning', 'Personalized pathway recommendations', 'Question and answer session'],
+      icon: Mic,
+      done: false,
+    },
+    {
+      num: '4',
+      title: 'School Application and Documentation',
       duration: '',
       desc: 'We provide a precise document checklist and guide you through gathering every required document. No scrambling at the last minute.',
       details: ['International passport', 'WAEC or degree certificate', 'Sponsor bank statement', 'Language certificate from us'],
@@ -64,7 +74,7 @@ const Process: React.FC = () => {
       done: false,
     },
     {
-      num: '4',
+      num: '5',
       title: 'School Application Submission',
       duration: '',
       desc: 'We submit your complete, verified application package to the Japanese language school. We manage all correspondence and confirm your acceptance.',
@@ -73,7 +83,7 @@ const Process: React.FC = () => {
       done: false,
     },
     {
-      num: '5',
+      num: '6',
       title: 'Certificate of Eligibility (COE)',
       duration: '',
       desc: 'The school applies to Japanese Immigration for your COE. This is the most critical step. We monitor progress and resolve any queries that arise until you receive your COE.',
@@ -82,7 +92,7 @@ const Process: React.FC = () => {
       done: false,
     },
     {
-      num: '6',
+      num: '7',
       title: 'Student Visa Application',
       duration: '',
       desc: 'With your COE in hand, we guide your student visa application at the Japanese Embassy in Abuja or Consulate in Lagos. Full document review before your visit.',
@@ -91,7 +101,7 @@ const Process: React.FC = () => {
       done: false,
     },
     {
-      num: '7',
+      num: '8',
       title: 'Accommodation & Arrival Preparation',
       duration: '',
       desc: 'We help you secure accommodation in Japan before your departure and provide a comprehensive arrival guide so you land with full confidence.',
@@ -100,7 +110,7 @@ const Process: React.FC = () => {
       done: false,
     },
     {
-      num: '8',
+      num: '9',
       title: 'Departure & Life in Japan Begins',
       duration: '',
       desc: 'You depart for Japan fully prepared. Our support continues post-arrival - check-ins, community connections, and guidance as you settle into your new home.',

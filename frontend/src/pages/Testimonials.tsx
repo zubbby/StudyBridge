@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import {
   Star,
   Quote,
-  ArrowLeftRight,
   MapPin,
 } from 'lucide-react';
 import { SEOHead } from '@/components/common/SEOHead';
@@ -34,7 +33,7 @@ const Testimonials: React.FC = () => {
       quote:
         "I was terrified about the COE process. Study Bridge held my hand through every single step. I received my COE in 6 weeks and my visa the following week. I am now living in Tokyo and it still feels surreal.",
       outcome: 'Now enrolled in Tokyo language school',
-      initials: 'CO',
+      image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80',
       name: 'Chidera Okonkwo',
       location: 'Enugu → Tokyo · 2025',
     },
@@ -42,66 +41,33 @@ const Testimonials: React.FC = () => {
       quote:
         "The N5 preparation was the best investment I made. I went into my school interview confident and it showed. The interviewers even complimented my pronunciation. Study Bridge is the real deal.",
       outcome: 'Secured admission and accommodation',
-      initials: 'AN',
+      image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80',
       name: 'Adaeze Nwosu',
       location: 'Lagos → Osaka · 2025',
-      color: 'bg-brand-red-500',
     },
     {
       quote:
-        "What sets Study Bridge apart is that they only work with Japan. That specialization is a huge advantage. My entire process took about 5 months from first call to boarding my flight.",
-      outcome: 'Departed April 2025, settled in Saitama',
-      initials: 'EE',
+        "What sets Study Bridge apart is their dedication. That specialization is a huge advantage. My entire process took about 5 months from first call to boarding my flight.",
+      outcome: 'Departed April 2025, thriving in Japan',
+      image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80',
       name: 'Emeka Eze',
-      location: 'Nnewi → Saitama · 2024',
-      color: 'bg-brand-gold-500',
+      location: 'Nnewi → Japan · 2024',
     },
     {
       quote:
         "I almost gave up when my first application hit a document issue. The Study Bridge team worked overtime to resolve it. That is the kind of support you cannot get from a general consultancy. They fought for me.",
       outcome: 'Studying Japanese, planning university pathway',
-      initials: 'BO',
+      image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=100&q=80',
       name: 'Blessing Okorie',
       location: 'Port Harcourt → Fukuoka · 2025',
-      color: 'bg-green-500',
     },
     {
       quote:
-        "My parents were skeptical about Japan but Study Bridge put together a detailed breakdown of costs, timelines, and what to expect. That transparency won my parents over completely.",
+        "My parents were skeptical about studying abroad but Study Bridge put together a detailed breakdown of costs, timelines, and what to expect. That transparency won my parents over completely.",
       outcome: 'Parents fully supportive, now in Kyoto',
-      initials: 'OI',
+      image: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=100&q=80',
       name: 'Obinna Ikechukwu',
       location: 'Onitsha → Kyoto · 2025',
-      color: 'bg-purple-500',
-    },
-  ];
-
-  const journeys = [
-    {
-      title: "Chidera's Tokyo Journey",
-      subtitle: 'Complete 5-month case study',
-      before: 'Zero Japanese. No plan.',
-      after: 'Studying in Tokyo',
-      stats: [
-        { label: 'Time from first call to departure', value: '5 months' },
-        { label: 'N5 preparation duration', value: '10 weeks' },
-        { label: 'COE processing time', value: '6 weeks' },
-        { label: 'Visa processing time', value: '5 days' },
-        { label: 'Outcome', value: 'Enrolled in Tokyo' },
-      ],
-    },
-    {
-      title: "Blessing's Fukuoka Journey",
-      subtitle: 'Overcoming a document setback',
-      before: 'Document rejection',
-      after: 'Thriving in Fukuoka',
-      stats: [
-        { label: 'Issue encountered', value: 'Bank statement query' },
-        { label: 'Resolution time', value: '4 days' },
-        { label: 'Intake missed due to issue', value: 'None' },
-        { label: 'Total process duration', value: '6 months' },
-        { label: 'Current status', value: 'University planning' },
-      ],
     },
   ];
 
@@ -200,13 +166,11 @@ const Testimonials: React.FC = () => {
                 </div>
 
                 <div className="flex items-center gap-3 border-t border-gray-100 pt-4">
-                  <div
-                    className={`flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold text-white ${
-                      t.color || 'bg-brand-navy-500'
-                    }`}
-                  >
-                    {t.initials}
-                  </div>
+                  <img
+                    src={t.image}
+                    alt={t.name}
+                    className="h-10 w-10 rounded-full object-cover flex-shrink-0"
+                  />
                   <div>
                     <div className="text-body-sm font-semibold text-brand-navy-500">
                       {t.name}
@@ -232,7 +196,7 @@ const Testimonials: React.FC = () => {
                 Share Your Story
               </h3>
               <p className="mb-4 text-body-sm text-gray-600">
-                Are you a Study Bridge alumni now studying in Japan? We would love to feature your
+                Are you a Study Bridge alumni now studying abroad? We would love to feature your
                 journey.
               </p>
               <Button as="a" href="/contact" variant="outline">
@@ -240,65 +204,6 @@ const Testimonials: React.FC = () => {
               </Button>
             </motion.div>
           </motion.div>
-        </div>
-      </section>
-
-      {/* Journey Deep Dives */}
-      <section className="section-py bg-white">
-        <div className="container-site">
-          <div className="mb-12 text-center">
-            <span className="mb-2 inline-block rounded-full bg-brand-navy-100 px-3 py-1 text-label-sm font-semibold uppercase tracking-wider text-brand-navy-500">
-              Journey Deep Dives
-            </span>
-            <h2 className="mb-3 text-display-sm font-bold text-brand-navy-500">
-              Before & After: Student Journeys
-            </h2>
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-2">
-            {journeys.map((journey) => (
-              <div
-                key={journey.title}
-                className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-card"
-              >
-                <div className="bg-brand-navy-500 p-5">
-                  <h3 className="text-body-lg font-bold text-white">{journey.title}</h3>
-                  <p className="text-body-xs text-white/60">{journey.subtitle}</p>
-                </div>
-                <div className="p-5">
-                  <div className="mb-5 flex items-center gap-3">
-                    <div className="flex-1 rounded-lg bg-brand-red-100 p-3 text-center">
-                      <div className="text-label-xs text-gray-500">BEFORE</div>
-                      <div className="text-body-sm font-semibold text-brand-red-500">
-                        {journey.before}
-                      </div>
-                    </div>
-                    <ArrowLeftRight className="h-5 w-5 text-gray-400" />
-                    <div className="flex-1 rounded-lg bg-green-100 p-3 text-center">
-                      <div className="text-label-xs text-gray-500">AFTER</div>
-                      <div className="text-body-sm font-semibold text-green-600">
-                        {journey.after}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    {journey.stats.map((stat) => (
-                      <div
-                        key={stat.label}
-                        className="flex justify-between border-b border-gray-100 py-2 last:border-0"
-                      >
-                        <span className="text-body-xs text-gray-600">{stat.label}</span>
-                        <span className="text-body-xs font-semibold text-brand-navy-500">
-                          {stat.value}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -316,11 +221,11 @@ const Testimonials: React.FC = () => {
               Your Success Story Starts Here
             </h2>
             <p className="mx-auto mb-6 max-w-xl text-body-md text-white/70">
-              The next intake is October 2026. The students who will share their success stories a
+              Intakes available in April, July, and October 2026. The students who will share their success stories a
               year from now are the ones starting their preparation today.
             </p>
             <Button as="a" href="/contact" variant="primary" size="lg" className="!text-white">
-              Start My Japan Journey
+              Start My Journey
             </Button>
           </motion.div>
         </div>

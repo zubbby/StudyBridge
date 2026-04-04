@@ -86,8 +86,7 @@ const Services: React.FC = () => {
               <span className="text-brand-red-400"> Support</span>
             </h1>
             <p className="mt-6 text-body-xl text-white/80">
-              Integrated services that cover every stage of your study abroad
-              journey. No gaps, no surprises.
+              Integrated services that cover every stage of your study abroad journey. Seamless, transparent, and focused on your success.
             </p>
           </motion.div>
         </div>
@@ -141,7 +140,7 @@ const Services: React.FC = () => {
 
               <div className="rounded-2xl bg-brand-cream p-6">
                 <h3 className="mb-4 text-body-md font-bold text-brand-navy-500">
-                  Program Structure
+                  Program Overview
                 </h3>
                 <div className="space-y-4">
                   {[

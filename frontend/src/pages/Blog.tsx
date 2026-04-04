@@ -13,7 +13,6 @@ import {
 import { SEOHead } from '@/components/common/SEOHead';
 import { Button } from '@/components/ui/Button';
 import { SITE_CONFIG } from '@/lib/constants';
-import { useBlogPosts, LoadingSpinner } from '@/hooks/useDynamicContent';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -33,7 +32,7 @@ const container = {
 const HERO_BG_IMAGE =
   'https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=1920&q=80';
 
-// Static Blog Categories (these don't change often)
+// Static Blog Categories
 const CATEGORIES = [
   { id: 'all', label: 'All Posts', icon: BookOpen },
   { id: 'visa', label: 'Visa & Immigration', icon: FileText },
@@ -43,11 +42,76 @@ const CATEGORIES = [
   { id: 'life', label: 'Student Life', icon: Home },
 ];
 
+// Static Blog Posts
+const BLOG_POSTS = [
+  {
+    id: '1',
+    slug: 'complete-guide-japan-student-visa',
+    title: 'Complete Guide to Japan Student Visa for Nigerians',
+    excerpt: 'Everything you need to know about applying for a Japanese student visa from Nigeria, including required documents, processing times, and common pitfalls to avoid.',
+    category: 'visa',
+    readTime: '8 min read',
+    publishedAt: '2024-01-15',
+    image: 'https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: '2',
+    slug: 'mastering-jlpt-n5-tips',
+    title: 'Mastering JLPT N5: Essential Tips for Beginners',
+    excerpt: 'Learn effective strategies to pass the Japanese Language Proficiency Test N5 level. Study tips, recommended resources, and practice techniques.',
+    category: 'language',
+    readTime: '6 min read',
+    publishedAt: '2024-01-10',
+    image: 'https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: '3',
+    slug: 'cost-of-living-tokyo-students',
+    title: 'Cost of Living in Tokyo for International Students',
+    excerpt: 'A detailed breakdown of monthly expenses in Tokyo including accommodation, food, transportation, and entertainment budgets for students.',
+    category: 'finance',
+    readTime: '7 min read',
+    publishedAt: '2024-01-05',
+    image: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: '4',
+    slug: 'scholarships-japan-nigerian-students',
+    title: 'Scholarships Available for Nigerian Students in Japan',
+    excerpt: 'Comprehensive list of scholarships, grants, and financial aid opportunities available to Nigerian students pursuing education in Japan.',
+    category: 'scholarships',
+    readTime: '10 min read',
+    publishedAt: '2023-12-20',
+    image: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: '5',
+    slug: 'first-month-japan-arrival-guide',
+    title: 'Your First Month in Japan: Arrival Guide',
+    excerpt: 'What to expect during your first 30 days in Japan - from airport arrival to setting up your residence card, bank account, and phone number.',
+    category: 'life',
+    readTime: '9 min read',
+    publishedAt: '2023-12-15',
+    image: 'https://images.unsplash.com/photo-1480796927426-f609979314bd?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: '6',
+    slug: 'coe-certificate-eligibility-explained',
+    title: 'Certificate of Eligibility (COE) Explained',
+    excerpt: 'Understanding the most important document for your Japan study journey - what it is, how to get it, and why schools apply on your behalf.',
+    category: 'visa',
+    readTime: '5 min read',
+    publishedAt: '2023-12-10',
+    image: 'https://images.unsplash.com/photo-1568667256549-094345857637?auto=format&fit=crop&w=800&q=80',
+  },
+];
+
 const Blog: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState('all');
-  const { data: posts, isLoading } = useBlogPosts(activeCategory === 'all' ? undefined : activeCategory);
 
-  const filteredPosts = posts || [];
+  const filteredPosts = activeCategory === 'all'
+    ? BLOG_POSTS
+    : BLOG_POSTS.filter(post => post.category === activeCategory);
 
   return (
     <>
@@ -124,64 +188,57 @@ const Blog: React.FC = () => {
       {/* Blog Posts Grid */}
       <section className="section-py bg-gray-50">
         <div className="container-site">
-          {isLoading ? (
-            <div className="flex flex-col items-center justify-center py-20">
-              <LoadingSpinner size="lg" />
-              <p className="mt-4 text-gray-600">Loading articles...</p>
-            </div>
-          ) : (
-            <motion.div
-              variants={container}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true }}
-              className="grid gap-8 md:grid-cols-2 lg:grid-cols-3"
-            >
-              {filteredPosts.map((post) => (
-                <motion.article
-                  key={post.id}
-                  variants={fadeUp}
-                  className="group overflow-hidden rounded-2xl bg-white shadow-card transition-all hover:shadow-card-hover"
-                >
-                  <Link to={`/blog/${post.slug}`} className="block">
-                    <div className="aspect-video overflow-hidden">
-                      <img
-                        src={post.image}
-                        alt={post.title}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    </div>
-                    <div className="p-6">
-                      <div className="mb-3 flex items-center gap-3 text-xs text-gray-500">
-                        <span className="flex items-center gap-1">
-                          <Calendar className="h-3 w-3" />
-                          {new Date(post.publishedAt).toLocaleDateString('en-US', {
-                            month: 'short',
-                            day: 'numeric',
-                            year: 'numeric',
-                          })}
-                        </span>
-                        <span>&middot;</span>
-                        <span>{post.readTime}</span>
-                      </div>
-                      <h2 className="mb-3 text-lg font-bold text-brand-navy-500 group-hover:text-brand-red-500 transition-colors">
-                        {post.title}
-                      </h2>
-                      <p className="mb-4 text-sm text-gray-600 line-clamp-3">
-                        {post.excerpt}
-                      </p>
-                      <span className="inline-flex items-center gap-1 text-sm font-semibold text-brand-red-500">
-                        Read More
-                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          <motion.div
+            variants={container}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            className="grid gap-8 md:grid-cols-2 lg:grid-cols-3"
+          >
+            {filteredPosts.map((post) => (
+              <motion.article
+                key={post.id}
+                variants={fadeUp}
+                className="group overflow-hidden rounded-2xl bg-white shadow-card transition-all hover:shadow-card-hover"
+              >
+                <Link to={`/blog/${post.slug}`} className="block">
+                  <div className="aspect-video overflow-hidden">
+                    <img
+                      src={post.image}
+                      alt={post.title}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="p-6">
+                    <div className="mb-3 flex items-center gap-3 text-xs text-gray-500">
+                      <span className="flex items-center gap-1">
+                        <Calendar className="h-3 w-3" />
+                        {new Date(post.publishedAt).toLocaleDateString('en-US', {
+                          month: 'short',
+                          day: 'numeric',
+                          year: 'numeric',
+                        })}
                       </span>
+                      <span>&middot;</span>
+                      <span>{post.readTime}</span>
                     </div>
-                  </Link>
-                </motion.article>
-              ))}
-            </motion.div>
-          )}
+                    <h2 className="mb-3 text-lg font-bold text-brand-navy-500 group-hover:text-brand-red-500 transition-colors">
+                      {post.title}
+                    </h2>
+                    <p className="mb-4 text-sm text-gray-600 line-clamp-3">
+                      {post.excerpt}
+                    </p>
+                    <span className="inline-flex items-center gap-1 text-sm font-semibold text-brand-red-500">
+                      Read More
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </div>
+                </Link>
+              </motion.article>
+            ))}
+          </motion.div>
 
-          {!isLoading && filteredPosts.length === 0 && (
+          {filteredPosts.length === 0 && (
             <div className="py-20 text-center">
               <BookOpen className="mx-auto mb-4 h-12 w-12 text-gray-300" />
               <h3 className="text-lg font-semibold text-gray-900">No posts found</h3>
